@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Бази даних та знань</title>
+<meta name="description" content="Матеріали курсу «Бази даних та знань»: лекції, практичні, лабораторні роботи, література.">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../css/db.css">
+</head>
+<body>
+
+<!-- Бічна панель дисциплін — однакова на всіх сторінках сайту.
+     Нова дисципліна: додайте <li> у кожну копію цієї панелі. -->
+<nav class="rail" aria-label="Дисципліни">
+  <a class="rail-brand" href="../index.html">
+    <img class="rail-logo" src="../img/fcsc-logo-db.png" width="200" height="62"
+         alt="Факультет комп’ютерних наук та кібернетики">
+    <span>Портал для допомоги студентам</span></a>
+  <div>
+    <p class="rail-label">Дисципліни</p>
+    <ul class="rail-list">
+      <li><a href="../or/index.html">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3.5 2.5V20.5H21.5"/><path d="M3.5 20.5V11L9 6L17 7.5L20 20.5Z"/><circle cx="9" cy="6" r="1.5"/>
+      </svg>
+      <span>Дослідження операцій</span></a></li>
+      <li><a href="../db/index.html" aria-current="true">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/>
+      </svg>
+      <span>Бази даних та знань</span></a></li>
+    </ul>
+  </div>
+  <p class="rail-foot">Факультет комп’ютерних наук та кібернетики, КНУ імені Тараса Шевченка</p>
+</nav>
+
+<div class="page">
+
+<header class="masthead">
+  <div class="schema"></div>
+  <svg class="graph" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+    <path class="edges" d="M60 40L140 90L110 160M140 90L220 50L300 20L330 80L370 160M220 50L260 130L330 80M260 130L370 160M110 160L190 180L260 130"/>
+    <circle cx="60" cy="40" r="2.5"/>
+    <circle cx="140" cy="90" r="3"/>
+    <circle cx="110" cy="160" r="2.5"/>
+    <circle class="hub" cx="220" cy="50" r="4"/>
+    <circle cx="260" cy="130" r="3.5"/>
+    <circle cx="330" cy="80" r="3"/>
+    <circle cx="370" cy="160" r="2.5"/>
+    <circle cx="300" cy="20" r="2.5"/>
+    <circle cx="190" cy="180" r="2.5"/>
+  </svg>
+  <div class="inner">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <g class="db">
+        <ellipse cx="18" cy="10" rx="12" ry="4.5"/>
+        <path d="M6 10v27c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5V10"/>
+        <path d="M6 19c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5"/>
+        <path d="M6 28c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5"/>
+      </g>
+      <g class="kg">
+        <path d="M30 15L41 9M30 25L44 24M30 34L40 39M41 9L44 24L40 39"/>
+        <circle cx="41" cy="9" r="2.6"/>
+        <circle cx="44" cy="24" r="2.6"/>
+        <circle cx="40" cy="39" r="2.6"/>
+      </g>
+    </svg>
+    <div>
+      <h1 class="site-title">Бази даних та знань<span class="caret" aria-hidden="true"></span></h1>
+      <p class="site-sub"><span>Київський національний університет імені Тараса Шевченка</span>
+         <span>Факультет комп’ютерних наук та кібернетики</span></p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Розділи курсу">
+  <div class="inner">
+    <ul>
+      <li><a href="index.html" aria-current="page">Про курс</a></li>
+      <li><a href="lectures.html">Лекції</a></li>
+      <li><a href="practice.html">Практичні</a></li>
+      <li><a href="labs.html">Лабораторні</a></li>
+      <li><a href="literature.html">Література</a></li>
+      <li><a href="other.html">Інше</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <p class="lead">У цьому розділі зібрано матеріали курсу «Бази даних та знань»:
+     лекції, завдання практичних і лабораторних робіт, список літератури
+     та додаткові матеріали.</p>
+
+  <p>Курс складається з 14 лекцій і 14 практичних занять. На практичних
+     заняттях видаються й захищаються 7 лабораторних робіт.</p>
+
+  <h2>Викладачі</h2>
+
+  <dl class="staff">
+    <dt>Лекції</dt>
+    <dd><a href="https://satr.csc.knu.ua/stuff/makhno_ua.htm">Михайло Махно</a></dd>
+
+    <dt>Практичні заняття</dt>
+    <dd><a href="https://linktr.ee/EvgenOsmak">Євген Осьмак</a></dd>
+    <dd><a href="https://satr.csc.knu.ua/stuff/sirenko_ua.htm">Андрій Сіренко</a></dd>
+  </dl>
+
+  <h2>Оцінювання</h2>
+
+  <table class="grades">
+    <thead>
+      <tr><th>складова</th><th class="n">бали</th><th>оцінює</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Лабораторні роботи (7)</td><td class="n">66</td><td class="who">практик</td></tr>
+      <tr><td>Робота на практичних заняттях</td><td class="n">4</td><td class="who">практик</td></tr>
+      <tr><td>Контрольна робота 1</td><td class="n">15</td><td class="who">лектор</td></tr>
+      <tr><td>Контрольна робота 2</td><td class="n">15</td><td class="who">лектор</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Разом</td><td class="n">100</td><td></td></tr>
+    </tfoot>
+  </table>
+  <p>За ускладнені додаткові задачі можна отримати додаткові бали, але
+     підсумковий бал за семестр не перевищує 100.</p>
+
+  <h2>Матеріали</h2>
+
+  <ul class="sections">
+    <li><a href="lectures.html"><span class="s-name">Лекції</span>
+        <span class="s-desc">матеріали лекційного курсу</span></a></li>
+    <li><a href="practice.html"><span class="s-name">Практичні</span>
+        <span class="s-desc">план практичних занять</span></a></li>
+    <li><a href="labs.html"><span class="s-name">Лабораторні</span>
+        <span class="s-desc">сім лабораторних робіт і правила їх здачі</span></a></li>
+    <li><a href="literature.html"><span class="s-name">Література</span>
+        <span class="s-desc">підручники, документація, корисні посилання</span></a></li>
+    <li><a href="other.html"><span class="s-name">Інше</span>
+        <span class="s-desc">програма курсу та додаткові матеріали</span></a></li>
+  </ul>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© Licensed by <a href="https://linktr.ee/les_fox">Oleksandr Drobiazko</a> <span id="year">2026</span></p>
+    <p class="org">Faculty of Computer Science and Cybernetics<br>
+       Taras Shevchenko National University of Kyiv</p>
+  </div>
+</footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>

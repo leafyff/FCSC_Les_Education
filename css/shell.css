@@ -1,0 +1,255 @@
+/* FCSC Les Education — каркас сторінки
+   Ліворуч бічна панель дисциплін (.rail), праворуч колонка сторінки (.page)
+   з шапкою, навігацією курсу, змістом і підвалом.
+
+   Цей файл відповідає лише за розкладку панелі. Кольори й шрифти панелі —
+   токени --rail-*: тут стоять нейтральні значення для головної сторінки,
+   а кожна тема (or.css, db.css) перевизначає їх під себе. Тому на кожній
+   сторінці shell.css підключається першим, а файл теми — після нього. */
+
+:root {
+    --rail-w:       252px;
+    --rail-bg:      #111214;
+    --rail-line:    #25272b;
+    --rail-text:    #c4c1bb;
+    --rail-dim:     #95918a;
+    --rail-strong:  #f5f3ef;
+    --rail-accent:  #d9d4ca;
+    --rail-hover:   rgba(255, 255, 255, .05);
+    --rail-active:  rgba(255, 255, 255, .09);
+    --rail-sans:    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+    --rail-brand:   var(--rail-sans);
+    --rail-ease:    cubic-bezier(.22, 1, .36, 1);
+}
+
+/* clip, а не hidden: hidden зробив би body контейнером прокручування,
+   і липка панель перестала б липнути */
+html,
+body { overflow-x: clip }
+
+body {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+/* підвал притиснутий донизу навіть на короткій сторінці */
+.page > main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* --- Панель -------------------------------------------------------------- */
+
+.rail {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 28px 16px 24px;
+    border-right: 1px solid var(--rail-line);
+    background: var(--rail-bg);
+    color: var(--rail-text);
+    font: 400 15px/1.4 var(--rail-sans);
+    scrollbar-width: thin;
+    scrollbar-color: var(--rail-line) transparent;
+}
+
+.rail-brand {
+    display: block;
+    padding: 2px 10px;
+    color: var(--rail-strong);
+    text-decoration: none;
+}
+
+/* Лого факультету перефарбоване під кожну тему окремим файлом:
+   img/fcsc-logo-or.png, -db.png, -hub.png (оригінал — img/fcsc-logo.png).
+   Окремі файли, а не CSS-маска: маска не працює, коли сайт відкрито
+   просто з диска, без сервера. */
+.rail-logo {
+    display: block;
+    width: 100%;
+    max-width: 196px;
+    height: auto;
+    transition: opacity .25s ease;
+}
+
+.rail-brand span {
+    display: block;
+    margin-top: 12px;
+    color: var(--rail-text);
+    font: 400 .9rem/1.4 var(--rail-brand);
+    transition: color .25s ease;
+}
+
+.rail-brand:hover { color: var(--rail-strong) }
+.rail-brand:hover span { color: var(--rail-strong) }
+.rail-brand:hover .rail-logo { opacity: .85 }
+
+.rail-label {
+    margin: 0 0 8px;
+    padding: 0 10px;
+    color: var(--rail-dim);
+    font-size: .8rem;
+}
+
+.rail-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rail-list a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 10px;
+    border-radius: 6px;
+    color: var(--rail-text);
+    font-size: .92rem;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+/* смужка поточної дисципліни біля лівого краю панелі */
+.rail-list a::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: -16px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--rail-accent);
+    transform: scaleY(0);
+    transition: transform .35s var(--rail-ease);
+}
+
+.rail-list a:hover {
+    background: var(--rail-hover);
+    color: var(--rail-strong);
+}
+
+.rail-list a[aria-current] {
+    background: var(--rail-active);
+    color: var(--rail-strong);
+}
+
+.rail-list a[aria-current]::before { transform: scaleY(1) }
+
+.rail-ico {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--rail-dim);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: color .25s ease;
+}
+
+.rail-ico circle { fill: currentColor; stroke: none }
+
+.rail-list a:hover .rail-ico,
+.rail-list a[aria-current] .rail-ico { color: var(--rail-accent) }
+
+.rail-foot {
+    margin: auto 0 0;
+    padding: 0 10px;
+    color: var(--rail-dim);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.rail a:focus-visible {
+    outline: 2px solid var(--rail-accent);
+    outline-offset: 2px;
+}
+
+/* --- Вузькі екрани: панель стає смугою над шапкою ------------------------ */
+
+@media (max-width: 900px) {
+    body { display: block }
+
+    .rail {
+        position: static;
+        display: block;
+        height: auto;
+        overflow: visible;
+        padding: 12px 18px 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--rail-line);
+    }
+
+    .rail-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 0 12px;
+    }
+
+    .rail-logo {
+        width: auto;
+        height: 34px;
+    }
+
+    .rail-brand span {
+        margin: 0;
+        font-size: .82rem;
+        line-height: 1.3;
+    }
+
+    /* підпис потрібен лише для читачів екрана */
+    .rail-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* дисципліни — плитками по дві в ряд; нові дисципліни переносяться нижче */
+    .rail-list {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+        gap: 6px;
+    }
+
+    .rail-list a {
+        gap: 9px;
+        padding: 8px 10px;
+        border: 1px solid var(--rail-line);
+        font-size: .86rem;
+    }
+
+    .rail-list a[aria-current] { border-color: var(--rail-accent) }
+
+    .rail-list a::before { display: none }
+
+    .rail-ico { width: 18px; height: 18px }
+
+    .rail-foot { display: none }
+}
+
+@media print {
+    body { display: block }
+    .rail { display: none }
+}

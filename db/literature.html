@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Література — Бази даних та знань</title>
+<meta name="description" content="Література до курсу «Бази даних та знань».">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../css/db.css">
+</head>
+<body>
+
+<!-- Бічна панель дисциплін — однакова на всіх сторінках сайту.
+     Нова дисципліна: додайте <li> у кожну копію цієї панелі. -->
+<nav class="rail" aria-label="Дисципліни">
+  <a class="rail-brand" href="../index.html">
+    <img class="rail-logo" src="../img/fcsc-logo-db.png" width="200" height="62"
+         alt="Факультет комп’ютерних наук та кібернетики">
+    <span>Портал для допомоги студентам</span></a>
+  <div>
+    <p class="rail-label">Дисципліни</p>
+    <ul class="rail-list">
+      <li><a href="../or/index.html">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3.5 2.5V20.5H21.5"/><path d="M3.5 20.5V11L9 6L17 7.5L20 20.5Z"/><circle cx="9" cy="6" r="1.5"/>
+      </svg>
+      <span>Дослідження операцій</span></a></li>
+      <li><a href="../db/index.html" aria-current="true">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/>
+      </svg>
+      <span>Бази даних та знань</span></a></li>
+    </ul>
+  </div>
+  <p class="rail-foot">Факультет комп’ютерних наук та кібернетики, КНУ імені Тараса Шевченка</p>
+</nav>
+
+<div class="page">
+
+<header class="masthead">
+  <div class="schema"></div>
+  <svg class="graph" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+    <path class="edges" d="M60 40L140 90L110 160M140 90L220 50L300 20L330 80L370 160M220 50L260 130L330 80M260 130L370 160M110 160L190 180L260 130"/>
+    <circle cx="60" cy="40" r="2.5"/>
+    <circle cx="140" cy="90" r="3"/>
+    <circle cx="110" cy="160" r="2.5"/>
+    <circle class="hub" cx="220" cy="50" r="4"/>
+    <circle cx="260" cy="130" r="3.5"/>
+    <circle cx="330" cy="80" r="3"/>
+    <circle cx="370" cy="160" r="2.5"/>
+    <circle cx="300" cy="20" r="2.5"/>
+    <circle cx="190" cy="180" r="2.5"/>
+  </svg>
+  <div class="inner">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <g class="db">
+        <ellipse cx="18" cy="10" rx="12" ry="4.5"/>
+        <path d="M6 10v27c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5V10"/>
+        <path d="M6 19c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5"/>
+        <path d="M6 28c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5"/>
+      </g>
+      <g class="kg">
+        <path d="M30 15L41 9M30 25L44 24M30 34L40 39M41 9L44 24L40 39"/>
+        <circle cx="41" cy="9" r="2.6"/>
+        <circle cx="44" cy="24" r="2.6"/>
+        <circle cx="40" cy="39" r="2.6"/>
+      </g>
+    </svg>
+    <div>
+      <div class="site-title"><a href="index.html">Бази даних та знань</a><span class="caret" aria-hidden="true"></span></div>
+      <p class="site-sub"><span>Київський національний університет імені Тараса Шевченка</span>
+         <span>Факультет комп’ютерних наук та кібернетики</span></p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Розділи курсу">
+  <div class="inner">
+    <ul>
+      <li><a href="index.html">Про курс</a></li>
+      <li><a href="lectures.html">Лекції</a></li>
+      <li><a href="practice.html">Практичні</a></li>
+      <li><a href="labs.html">Лабораторні</a></li>
+      <li><a href="literature.html" aria-current="page">Література</a></li>
+      <li><a href="other.html">Інше</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <h1>Література</h1>
+  <p class="meta">підручники, документація та корисні посилання</p>
+
+  <h2>Підручники та курси</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://dystosvita.org.ua/pluginfile.php/890/mod_resource/content/0/%D0%91%D0%B0%D0%B7%D0%B8_%D0%B4%D0%B0%D0%BD%D0%B8%D1%85.pdf" target="_blank" rel="noopener">
+      <span class="m-title">Бази даних
+        <span class="m-author">Завадський</span></span>
+      <span class="m-ext">pdf</span></a></li>
+
+    <li><a class="row" href="https://mrcet.com/downloads/digital_notes/ECE/III%20Year/DATABASE%20MANAGEMENT%20SYSTEMS.pdf" target="_blank" rel="noopener">
+      <span class="m-title">Database Management Systems
+        <span class="m-author">конспект курсу, Malla Reddy College of Engineering &amp; Technology</span></span>
+      <span class="m-ext">pdf</span></a></li>
+
+    <li><a class="row" href="https://career.softserveinc.com/en-us/technology/course/database-fundamentals" target="_blank" rel="noopener">
+      <span class="m-title">Database Fundamentals
+        <span class="m-author">програма курсу SoftServe</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://academy.oracle.com/pages/coursedescription/Oracle%20Academy%20Database%20Foundations%20Course%20Description.pdf" target="_blank" rel="noopener">
+      <span class="m-title">Database Foundations
+        <span class="m-author">опис курсу Oracle Academy</span></span>
+      <span class="m-ext">pdf</span></a></li>
+  </ul>
+
+  <h2>Моделі даних і діаграми</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://www.edrawsoft.com/er-diagram-symbols.html" target="_blank" rel="noopener">
+      <span class="m-title">ER Diagram Symbols and Notations
+        <span class="m-author">позначення на ER-діаграмах, Edraw</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.geeksforgeeks.org/dbms/difference-between-structured-semi-structured-and-unstructured-data/" target="_blank" rel="noopener">
+      <span class="m-title">Структуровані, напівструктуровані й неструктуровані дані
+        <span class="m-author">GeeksforGeeks</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://dou.ua/forums/topic/46392/" target="_blank" rel="noopener">
+      <span class="m-title">Data Warehouses, Data Lakes, Data Marts
+        <span class="m-author">стаття на DOU</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://app.diagrams.net/" target="_blank" rel="noopener">
+      <span class="m-title">Draw.io
+        <span class="m-author">онлайн-редактор діаграм ERD і RSD</span></span>
+      <span class="m-ext">сайт</span></a></li>
+  </ul>
+
+  <h2>SQL</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">
+      <span class="m-title">SQL Tutorial
+        <span class="m-author">покроковий довідник, W3Schools</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.w3schools.com/sql/sql_datatypes.asp" target="_blank" rel="noopener">
+      <span class="m-title">SQL Data Types
+        <span class="m-author">типи даних SQL, W3Schools</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.postgresql.org/docs/current/sql.html" target="_blank" rel="noopener">
+      <span class="m-title">PostgreSQL: SQL Commands
+        <span class="m-author">офіційна документація PostgreSQL</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.postgresql.org/docs/current/datatype-numeric.html" target="_blank" rel="noopener">
+      <span class="m-title">PostgreSQL: Numeric Types
+        <span class="m-author">числові типи даних PostgreSQL</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://drive.google.com/file/d/1KWrojnz7Oq3Dlh7ZGwD2WvbF_4Y4yu8C/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="m-title">SQL Cheat Sheet
+        <span class="m-author">коротка шпаргалка</span></span>
+      <span class="m-ext">pdf</span></a></li>
+
+    <li><a class="row" href="https://github.com/Youtube-NikitaTymoshenko/sql-course/tree/main/CheatSheets" target="_blank" rel="noopener">
+      <span class="m-title">SQL Cheat Sheets
+        <span class="m-author">збірка шпаргалок на GitHub</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://dou.ua/forums/topic/51621/" target="_blank" rel="noopener">
+      <span class="m-title">Порівняння та історія діалектів SQL
+        <span class="m-author">стаття на DOU</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://elib.lntu.edu.ua/sites/default/files/elib_upload/%D0%95%D0%9D%D0%9F_%D0%A1%D0%B0%D0%B2%D0%B0%D1%80%D0%B8%D0%BD_%D0%9B%D0%B5%D0%BF%D0%BA%D0%B8%D0%B9/teoretic/lec7.html" target="_blank" rel="noopener">
+      <span class="m-title">Основи реляційної алгебри
+        <span class="m-author">лекція, Луцький НТУ</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://leetcode.com/problemset/database/" target="_blank" rel="noopener">
+      <span class="m-title">LeetCode: Database
+        <span class="m-author">задачі з SQL для практики</span></span>
+      <span class="m-ext">сайт</span></a></li>
+  </ul>
+
+  <h2>Нормалізація</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://elib.lntu.edu.ua/sites/default/files/elib_upload/%D0%95%D0%9D%D0%9F_%D0%A1%D0%B0%D0%B2%D0%B0%D1%80%D0%B8%D0%BD_%D0%9B%D0%B5%D0%BF%D0%BA%D0%B8%D0%B9/teoretic/lec6.html" target="_blank" rel="noopener">
+      <span class="m-title">Нормальні форми
+        <span class="m-author">лекція, Луцький НТУ</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://rdb.dp.ua/uk/chapter_03#3.6" target="_blank" rel="noopener">
+      <span class="m-title">Нормалізація баз даних
+        <span class="m-author">розділ 3.6, rdb.dp.ua</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://web.archive.org/web/20081219151705/http://www.datamodel.org/NormalizationRules.html" target="_blank" rel="noopener">
+      <span class="m-title">Extended Normal Forms
+        <span class="m-author">правила нормалізації з прикладами, datamodel.org (архів)</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.databasestar.com/database-normalization/" target="_blank" rel="noopener">
+      <span class="m-title">Database Normalization: A Step-By-Step Guide
+        <span class="m-author">Database Star</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.splunk.com/en_us/blog/learn/data-normalization.html" target="_blank" rel="noopener">
+      <span class="m-title">Data &amp; Database Normalization Explained
+        <span class="m-author">Splunk</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.metabase.com/learn/grow-your-data-skills/data-fundamentals/normalization" target="_blank" rel="noopener">
+      <span class="m-title">Data normalization
+        <span class="m-author">Metabase</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://endjin.com/blog/2025/05/what-is-the-medallion-architecture" target="_blank" rel="noopener">
+      <span class="m-title">What is the Medallion Architecture?
+        <span class="m-author">шари Bronze, Silver, Gold, endjin</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://faker.readthedocs.io/en/master/" target="_blank" rel="noopener">
+      <span class="m-title">Faker для Python
+        <span class="m-author">генерація тестових даних</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://fakerjs.dev/guide/localization.html" target="_blank" rel="noopener">
+      <span class="m-title">Faker для JavaScript
+        <span class="m-author">локалі для генерації даних</span></span>
+      <span class="m-ext">документація</span></a></li>
+  </ul>
+
+  <h2>Python і адміністрування</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://www.psycopg.org/docs/" target="_blank" rel="noopener">
+      <span class="m-title">Psycopg 2
+        <span class="m-author">документація бібліотеки</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.psycopg.org/docs/usage.html" target="_blank" rel="noopener">
+      <span class="m-title">Psycopg 2: Basic module usage
+        <span class="m-author">основи роботи з модулем</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.psycopg.org/docs/connection.html" target="_blank" rel="noopener">
+      <span class="m-title">Psycopg 2: The connection class
+        <span class="m-author">з’єднання з базою</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.psycopg.org/docs/cursor.html" target="_blank" rel="noopener">
+      <span class="m-title">Psycopg 2: The cursor class
+        <span class="m-author">курсори</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.psycopg.org/docs/sql.html" target="_blank" rel="noopener">
+      <span class="m-title">psycopg2.sql
+        <span class="m-author">безпечне складання SQL-рядків</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.psycopg.org/docs/errors.html" target="_blank" rel="noopener">
+      <span class="m-title">psycopg2.errors
+        <span class="m-author">класи помилок</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.psycopg.org/docs/faq.html" target="_blank" rel="noopener">
+      <span class="m-title">Psycopg FAQ
+        <span class="m-author">часті запитання</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.geeksforgeeks.org/python/introduction-to-psycopg2-module-in-python/" target="_blank" rel="noopener">
+      <span class="m-title">Introduction to psycopg2
+        <span class="m-author">GeeksforGeeks</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.pgadmin.org/docs/pgadmin4/latest/backup_and_restore.html" target="_blank" rel="noopener">
+      <span class="m-title">pgAdmin: Backup and Restore
+        <span class="m-author">резервні копії бази</span></span>
+      <span class="m-ext">документація</span></a></li>
+
+    <li><a class="row" href="https://www.postgresql.org/docs/current/sql-createrole.html" target="_blank" rel="noopener">
+      <span class="m-title">PostgreSQL: CREATE ROLE
+        <span class="m-author">ролі та привілеї</span></span>
+      <span class="m-ext">документація</span></a></li>
+  </ul>
+
+  <h2>NoSQL і MongoDB</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://www.mongodb.com/resources/basics/databases/nosql-explained" target="_blank" rel="noopener">
+      <span class="m-title">NoSQL Explained
+        <span class="m-author">MongoDB</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.geeksforgeeks.org/dbms/introduction-to-nosql/" target="_blank" rel="noopener">
+      <span class="m-title">Introduction to NoSQL
+        <span class="m-author">GeeksforGeeks</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.geeksforgeeks.org/dbms/querying-in-nosql/" target="_blank" rel="noopener">
+      <span class="m-title">Querying in NoSQL
+        <span class="m-author">GeeksforGeeks</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://www.scylladb.com/learn/nosql/nosql-database-resources/" target="_blank" rel="noopener">
+      <span class="m-title">NoSQL Database Resources
+        <span class="m-author">добірка матеріалів, ScyllaDB</span></span>
+      <span class="m-ext">сайт</span></a></li>
+  </ul>
+
+  <h2>Бази знань</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://www.wikidata.org/" target="_blank" rel="noopener">
+      <span class="m-title">Wikidata
+        <span class="m-author">відкрита база знань</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://query.wikidata.org/" target="_blank" rel="noopener">
+      <span class="m-title">Wikidata Query Service
+        <span class="m-author">запити SPARQL до Wikidata</span></span>
+      <span class="m-ext">сайт</span></a></li>
+  </ul>
+
+  <h2>Програми та дані</h2>
+
+  <ul class="materials">
+    <li><a class="row" href="https://www.pgadmin.org/download/" target="_blank" rel="noopener">
+      <span class="m-title">pgAdmin 4
+        <span class="m-author">СКБД для PostgreSQL</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://dbeaver.io/" target="_blank" rel="noopener">
+      <span class="m-title">DBeaver
+        <span class="m-author">універсальний клієнт баз даних</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://wiki.postgresql.org/wiki/Sample_Databases" target="_blank" rel="noopener">
+      <span class="m-title">PostgreSQL Sample Databases
+        <span class="m-author">готові бази для тренування</span></span>
+      <span class="m-ext">сайт</span></a></li>
+
+    <li><a class="row" href="https://drive.google.com/file/d/11XTvshb4va31MV18P1dhHELZRpHi2RsW/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="m-title">Таблиця для захисту лабораторної №3
+        <span class="m-author">завантажте її у свою СКБД до захисту</span></span>
+      <span class="m-ext">таблиця</span></a></li>
+  </ul>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© Licensed by <a href="https://linktr.ee/les_fox">Oleksandr Drobiazko</a> <span id="year">2026</span></p>
+    <p class="org">Faculty of Computer Science and Cybernetics<br>
+       Taras Shevchenko National University of Kyiv</p>
+  </div>
+</footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>

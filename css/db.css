@@ -1,0 +1,826 @@
+/* Бази даних та знань — стилі розділу курсу
+   Тема «Нічна схема»: уся сторінка темна, у глибоких синіх тонах; у шапці —
+   сітка схеми бази даних і граф знань, що ледь світиться. Заголовки —
+   гротеск, службові підписи й номери — моноширинний шрифт, як у консолі.
+
+   Розкладку бічної панелі задає css/shell.css; тут лише її кольори (--rail-*).
+   Усі кольори й шрифти — токени в :root, далі в правилах літералів немає.
+   Появи зроблені через animation ... both, тож без анімацій вміст видно. */
+
+:root {
+    color-scheme: dark;
+
+    /* тло, від найглибшого */
+    --ink-0:     #060b16;
+    --ink-1:     #0a1222;
+    --ink-2:     #0e1830;
+    --ink-3:     #13203b;
+    --ink-4:     #192a4a;
+    --line:      #1e2e4d;
+    --line-2:    #2b4068;
+
+    /* текст */
+    --text:      #cdd8ea;
+    --strong:    #f0f5ff;
+    --soft:      #b2c0d8;
+    --muted:     #8d9ebd;
+
+    /* акцент — одна гама блакитного */
+    --azure:     #5aa2ff;
+    --azure-l:   #8cc2ff;
+    --ice:       #c4e1ff;
+    --azure-d:   #2c63c9;
+
+    /* напівпрозорі шари */
+    --glow:      rgba(90, 162, 255, .35);
+    --glow-deep: rgba(44, 99, 201, .38);
+    --glow-soft: rgba(90, 162, 255, .14);
+    --grid:      rgba(140, 180, 255, .075);
+    --tint:      rgba(90, 162, 255, .07);
+    --tint-2:    rgba(90, 162, 255, .12);
+    --sel:       rgba(90, 162, 255, .30);
+    --shadow:    rgba(2, 6, 14, .55);
+
+    --sans:    "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", Arial, sans-serif;
+    --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Noto Sans", Arial, sans-serif;
+    --mono:    "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+    --measure: 900px;
+    --gutter:  28px;
+    --radius:  10px;
+    --radius-s: 6px;
+    --ease:    cubic-bezier(.22, 1, .36, 1);
+
+    /* бічна панель */
+    --rail-bg:     var(--ink-0);
+    --rail-line:   var(--line);
+    --rail-text:   #abb9d2;
+    --rail-dim:    #7f91b2;
+    --rail-strong: var(--strong);
+    --rail-accent: var(--azure);
+    --rail-hover:  var(--tint);
+    --rail-active: var(--tint-2);
+    --rail-sans:   var(--sans);
+    --rail-brand:  var(--display);
+}
+
+*, *::before, *::after { box-sizing: border-box }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    background: var(--ink-0);
+}
+
+body {
+    margin: 0;
+    background: var(--ink-1);
+    color: var(--text);
+    font: 400 16.5px/1.65 var(--sans);
+}
+
+::selection {
+    background: var(--sel);
+    color: var(--strong);
+}
+
+:focus-visible {
+    outline: 2px solid var(--azure-l);
+    outline-offset: 3px;
+}
+
+.inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+/* --- Шапка --------------------------------------------------------------- */
+
+.masthead {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(60% 130% at 10% 35%, var(--glow-deep) 0%, transparent 62%),
+        radial-gradient(45% 90% at 92% 0%, var(--glow-soft) 0%, transparent 70%),
+        var(--ink-1);
+}
+
+/* сітка схеми, що розчиняється до країв */
+.schema {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(110% 120% at 35% 40%, var(--ink-0) 25%, transparent 78%);
+            mask-image: radial-gradient(110% 120% at 35% 40%, var(--ink-0) 25%, transparent 78%);
+}
+
+/* граф знань праворуч */
+.graph {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    width: min(56%, 560px);
+    height: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--ink-0) 45%);
+            mask-image: linear-gradient(90deg, transparent 0%, var(--ink-0) 45%);
+}
+
+.graph .edges {
+    fill: none;
+    stroke: var(--line-2);
+    stroke-width: 1;
+}
+
+.graph circle {
+    fill: var(--azure-l);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 5.5s ease-in-out infinite both;
+}
+
+.graph circle:nth-of-type(2n)   { animation-delay: -1.4s }
+.graph circle:nth-of-type(3n)   { animation-delay: -2.9s }
+.graph circle:nth-of-type(5n)   { animation-delay: -4.1s }
+
+.graph .hub {
+    fill: var(--azure);
+    filter: drop-shadow(0 0 6px var(--glow));
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: .35; transform: scale(.85) }
+    50%      { opacity: 1;   transform: scale(1)   }
+}
+
+/* світна лінія по нижньому краю */
+.masthead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--azure) 22%, var(--ice) 52%, transparent 92%);
+    box-shadow: 0 0 14px var(--glow);
+}
+
+.masthead .inner {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-top: 58px;
+    padding-bottom: 52px;
+}
+
+/* --- Емблема: база даних, з’єднана з графом знань ------------------------ */
+
+.mark {
+    flex: none;
+    width: 78px;
+    height: 78px;
+    overflow: visible;
+}
+
+.mark .db {
+    fill: none;
+    stroke: var(--azure-l);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 5px var(--glow));
+    animation: rise .9s var(--ease) .2s both;
+}
+
+.mark .db ellipse { fill: var(--tint-2) }
+
+.mark .kg path {
+    fill: none;
+    stroke: var(--azure);
+    stroke-width: 1.2;
+    stroke-dasharray: 60;
+    opacity: .8;
+    animation: draw 1.2s cubic-bezier(.65, 0, .35, 1) .7s both;
+}
+
+.mark .kg circle {
+    fill: var(--ice);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop .5s var(--ease) both;
+}
+
+.mark .kg circle:nth-of-type(1) { animation-delay: 1.15s }
+.mark .kg circle:nth-of-type(2) { animation-delay: 1.3s }
+.mark .kg circle:nth-of-type(3) { animation-delay: 1.45s }
+
+@keyframes rise   { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes draw   { from { stroke-dashoffset: 60 } to { stroke-dashoffset: 0 } }
+@keyframes pop    { from { opacity: 0; transform: scale(0) }       to { opacity: 1; transform: none } }
+@keyframes fadein { from { opacity: 0 }                            to { opacity: 1 } }
+
+/* --- Заголовок ----------------------------------------------------------- */
+
+.site-title {
+    min-width: 0;
+    margin: 0;
+    color: var(--strong);
+    font: 600 2.8rem/1.08 var(--display);
+    letter-spacing: -.022em;
+    overflow-wrap: break-word;
+    animation: rise .9s var(--ease) .1s both;
+}
+
+.site-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.site-title a:hover { color: var(--ice) }
+
+/* курсор, що кілька разів блимає після назви і зникає */
+.caret {
+    display: inline-block;
+    width: .09em;
+    height: .82em;
+    margin-left: .14em;
+    vertical-align: -.04em;
+    background: var(--azure);
+    box-shadow: 0 0 10px var(--glow);
+    animation: blink 1.05s steps(1, end) 1s 5 both;
+}
+
+@keyframes blink {
+    0%   { opacity: 1 }
+    50%  { opacity: 0 }
+    100% { opacity: 0 }
+}
+
+/* підпис у вигляді SQL-коментарів */
+.site-sub {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font: 400 .84rem/1.6 var(--mono);
+    animation: fadein .9s ease .6s both;
+}
+
+.site-sub span { display: block }
+
+/* друге значення content ховає «--» від читачів екрана там, де браузер це вміє */
+.site-sub span::before {
+    content: "-- ";
+    content: "-- " / "";
+    color: var(--azure);
+}
+
+/* --- Навігація курсу ----------------------------------------------------- */
+
+.nav {
+    background: var(--ink-2);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 9px 0;
+    list-style: none;
+}
+
+.nav a {
+    display: block;
+    padding: 6px 13px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-s);
+    color: var(--muted);
+    font: 500 .9rem/1.4 var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.nav a:hover {
+    background: var(--tint);
+    color: var(--strong);
+}
+
+.nav a[aria-current="page"] {
+    border-color: var(--line-2);
+    background: var(--ink-3);
+    color: var(--strong);
+    box-shadow: inset 0 -2px 0 var(--azure);
+}
+
+/* --- Основний текст ------------------------------------------------------ */
+
+main {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 48px var(--gutter) 72px;
+    animation: fadein .7s ease .1s both;
+}
+
+h1 {
+    min-width: 0;
+    margin: 0 0 6px;
+    color: var(--strong);
+    font: 600 1.95rem/1.2 var(--display);
+    letter-spacing: -.015em;
+    overflow-wrap: break-word;
+}
+
+/* заголовок розділу, від якого тягнеться тонка лінія до правого краю */
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 2.6rem 0 1rem;
+    color: var(--strong);
+    font: 600 1.25rem/1.3 var(--display);
+    letter-spacing: -.01em;
+}
+
+h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-2), transparent);
+}
+
+h1 + .meta {
+    margin: 0 0 1.8rem;
+    color: var(--muted);
+    font: 400 .84rem/1.5 var(--mono);
+}
+
+p { margin: 0 0 1rem }
+
+a {
+    color: var(--azure-l);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color .25s ease;
+}
+
+a:hover { color: var(--ice) }
+
+code {
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--ink-3);
+    color: var(--ice);
+    font-family: var(--mono);
+    font-size: .86em;
+    overflow-wrap: anywhere;
+}
+
+.lead {
+    max-width: 64ch;
+    color: var(--text);
+    font-size: 1.12rem;
+    line-height: 1.65;
+}
+
+.note {
+    margin: 1.8rem 0 0;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--azure);
+    border-radius: var(--radius-s);
+    background: var(--ink-2);
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.note p { margin: 0 }
+
+.note.important {
+    margin: 0 0 1.8rem;
+    color: var(--text);
+    font-size: .95rem;
+}
+
+.note.important strong { color: var(--strong) }
+
+.note.important ul {
+    margin: .45rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.note.important li + li { margin-top: .2rem }
+
+/* --- Викладачі ----------------------------------------------------------- */
+
+/* компактний список, як у «Дослідженні операцій»: ліворуч вид занять,
+   праворуч викладачі — кожен окремим <dd> */
+.staff {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 4px;
+    margin: 0;
+}
+
+.staff dt {
+    grid-column: 1;
+    padding-top: 3px;
+    color: var(--muted);
+    font: 400 .84rem/1.5 var(--mono);
+}
+
+.staff dd {
+    grid-column: 2;
+    margin: 0;
+}
+
+/* відступ між групами «Лекції» / «Практичні заняття» */
+.staff dt:not(:first-of-type),
+.staff dt:not(:first-of-type) + dd { margin-top: 12px }
+
+.staff a {
+    color: var(--strong);
+    font-weight: 600;
+    text-decoration-color: var(--line-2);
+}
+
+.staff a:hover {
+    color: var(--ice);
+    text-decoration-color: var(--azure);
+}
+
+/* --- Оцінювання ---------------------------------------------------------- */
+
+.grades {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--ink-2);
+    overflow: hidden;
+    font-size: .95rem;
+}
+
+.grades th,
+.grades td {
+    padding: 11px 18px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: baseline;
+}
+
+.grades thead th {
+    border-top: 0;
+    background: var(--ink-3);
+    color: var(--muted);
+    font: 400 .8rem/1.4 var(--mono);
+}
+
+.grades .n {
+    width: 5.5em;
+    color: var(--azure-l);
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.grades .who { color: var(--muted) }
+
+.grades tfoot td {
+    color: var(--strong);
+    font-weight: 600;
+}
+
+.grades + p {
+    margin-top: .8rem;
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+/* --- Перелік розділів на сторінці «Про курс» ----------------------------- */
+
+.sections {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+    list-style: none;
+    overflow: hidden;
+}
+
+.sections li + li { border-top: 1px solid var(--line) }
+
+.sections a {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    padding: 13px 18px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color .25s ease;
+}
+
+.sections a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--azure);
+    transform: scaleY(0);
+    transition: transform .3s var(--ease);
+}
+
+.sections a:hover { background: var(--ink-3) }
+.sections a:hover::before { transform: scaleY(1) }
+
+.s-name {
+    color: var(--strong);
+    font-weight: 600;
+}
+
+.s-desc {
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+/* --- Списки матеріалів --------------------------------------------------- */
+
+.materials {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+    list-style: none;
+    overflow: hidden;
+}
+
+.materials li {
+    animation: rise .5s var(--ease) both;
+}
+
+.materials li + li { border-top: 1px solid var(--line) }
+
+.materials li:nth-child(1)  { animation-delay: .20s }
+.materials li:nth-child(2)  { animation-delay: .25s }
+.materials li:nth-child(3)  { animation-delay: .30s }
+.materials li:nth-child(4)  { animation-delay: .35s }
+.materials li:nth-child(5)  { animation-delay: .40s }
+.materials li:nth-child(6)  { animation-delay: .45s }
+.materials li:nth-child(7)  { animation-delay: .50s }
+.materials li:nth-child(8)  { animation-delay: .55s }
+.materials li:nth-child(n+9) { animation-delay: .60s }
+
+.materials .row {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 13px 18px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color .25s ease;
+}
+
+.materials a.row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--azure);
+    transform: scaleY(0);
+    transition: transform .3s var(--ease);
+}
+
+.materials a.row:hover { background: var(--ink-3) }
+.materials a.row:hover::before { transform: scaleY(1) }
+.materials a.row:hover .m-title { color: var(--strong) }
+
+.m-num {
+    flex: none;
+    min-width: 2.2em;
+    color: var(--azure-l);
+    font: 400 .84rem/1.5 var(--mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.m-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    transition: color .25s ease;
+}
+
+.m-author {
+    display: block;
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+.m-ext {
+    flex: none;
+    padding: 1px 9px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--muted);
+    font: 400 .74rem/1.6 var(--mono);
+    transition: border-color .3s ease, color .3s ease;
+}
+
+.materials a.row:hover .m-ext {
+    border-color: var(--azure);
+    color: var(--azure-l);
+}
+
+/* матеріал ще не завантажено: рядок без посилання. Назва трохи
+   приглушена, але темніша за опис під нею — план заняття лишається змістом */
+.materials .row.is-missing {
+    color: var(--soft);
+    cursor: default;
+}
+
+.is-missing .m-ext { border-style: dashed }
+
+/* --- Порожній розділ: відповідь бази без жодного рядка ------------------- */
+
+.empty {
+    padding: 20px 22px 21px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+        linear-gradient(180deg, var(--tint) 0%, transparent 60%),
+        var(--ink-2);
+    animation: rise .6s var(--ease) .2s both;
+}
+
+.empty p { margin: 0 }
+
+.empty-q {
+    color: var(--strong);
+    font: 400 .92rem/1.6 var(--mono);
+    overflow-wrap: anywhere;
+}
+
+.empty-p { color: var(--muted) }
+.kw      { color: var(--azure-l) }
+
+.empty-r {
+    margin-top: 2px !important;
+    color: var(--muted);
+    font: 400 .84rem/1.6 var(--mono);
+}
+
+.empty-t {
+    margin-top: 14px !important;
+    padding-top: 13px;
+    border-top: 1px dashed var(--line-2);
+    color: var(--text);
+}
+
+/* --- Підвал -------------------------------------------------------------- */
+
+footer {
+    border-top: 1px solid var(--line);
+    background: var(--ink-0);
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+footer .inner {
+    padding-top: 26px;
+    padding-bottom: 30px;
+}
+
+footer p { margin: 0 }
+
+footer .org {
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+footer a { color: var(--azure-l) }
+footer a:hover { color: var(--ice) }
+
+/* --- Моноширинний текст без лігатур -------------------------------------- */
+
+/* Cascadia Code інакше малює «=>» стрілкою. Правило стоїть після всіх
+   шорткатів font: шорткат скидає font-variant-ligatures до початкового. */
+code, .site-sub, .meta, .staff dt, .grades .n, .grades thead th,
+.m-num, .m-ext, .empty-q, .empty-r {
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "liga" 0;
+}
+
+/* --- Вузькі екрани ------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    body { font-size: 16px }
+
+    :root { --gutter: 18px }
+
+    .masthead .inner {
+        gap: 16px;
+        padding-top: 34px;
+        padding-bottom: 32px;
+    }
+
+    /* на вузькому екрані граф лягає під текст — приглушуємо */
+    .graph { width: 80%; opacity: .45 }
+
+    .mark { width: 52px; height: 52px }
+
+    .site-title { font-size: 1.8rem }
+
+    .site-sub {
+        margin-top: 10px;
+        font-size: .74rem;
+    }
+
+    .nav ul { padding: 7px 0 }
+
+    .nav a {
+        padding: 5px 10px;
+        font-size: .84rem;
+    }
+
+    main { padding-top: 30px }
+
+    h1 { font-size: 1.6rem }
+
+    .materials .row,
+    .sections a { padding: 12px 14px }
+
+    .materials .row { gap: 10px }
+
+    .empty { padding: 16px 16px 17px }
+
+    .staff {
+        grid-template-columns: 1fr;
+        row-gap: 2px;
+    }
+
+    .staff dt,
+    .staff dd { grid-column: 1 }
+
+    .staff dt:not(:first-of-type) + dd { margin-top: 0 }
+
+    .staff dt { margin-top: 10px }
+    .staff dt:first-of-type { margin-top: 0 }
+
+    .grades th,
+    .grades td { padding: 10px 12px }
+
+    .grades .n { width: 3.5em }
+}
+
+/* --- Зменшена анімація --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+
+    *, *::before, *::after {
+        animation-duration: .001s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001s !important;
+    }
+
+    .caret { display: none }
+}
+
+/* --- Друк ---------------------------------------------------------------- */
+
+@media print {
+    :root {
+        --ink-0: #fff; --ink-1: #fff; --ink-2: #fff; --ink-3: #fff;
+        --text: #000; --strong: #000; --muted: #333;
+        --line: #bbb; --line-2: #999;
+        --azure: #000; --azure-l: #000;
+    }
+
+    .nav, footer, .schema, .graph, .mark, .caret { display: none }
+
+    .masthead { background: none; border-bottom: 1px solid var(--line) }
+
+    .masthead::after, h2::after { display: none }
+}

@@ -1,0 +1,338 @@
+/* FCSC Les Education — головна сторінка
+   Нейтральне темне тло і плитка на кожну дисципліну. Кожна плитка — зразок
+   оформлення своєї дисципліни: мідна гравюра для «Дослідження операцій»,
+   нічна схема для «Баз даних та знань». Нова дисципліна — нова плитка
+   зі своїм класом is-*.
+
+   Розкладку бічної панелі задає css/shell.css, вона тут у нейтральних
+   кольорах за замовчуванням. */
+
+:root {
+    color-scheme: dark;
+
+    --bg:       #0f1012;
+    --bg-2:     #16171a;
+    --line:     #26282c;
+    --text:     #d8d5cf;
+    --strong:   #f6f4f0;
+    --muted:    #9c988f;
+    --lift:     rgba(255, 255, 255, .045);
+    --shadow:   rgba(0, 0, 0, .55);
+
+    --sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+    --mono:  "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    --db-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Noto Sans", Arial, sans-serif;
+
+    /* плитка «Дослідження операцій» — кольори з css/or.css */
+    --or-bg:     #12100e;
+    --or-line:   #3a2f24;
+    --or-line-h: #6b4a2c;
+    --or-copper: #c9772f;
+    --or-cop-l:  #e8b06a;
+    --or-title:  #fff8ec;
+    --or-dim:    #a1907a;
+    --or-hatch:  rgba(242, 231, 213, .045);
+    --or-glow:   rgba(201, 119, 47, .40);
+    --or-fill:   rgba(232, 176, 106, .10);
+
+    /* плитка «Бази даних та знань» — кольори з css/db.css */
+    --db-bg:     #0a1222;
+    --db-line:   #1e2e4d;
+    --db-line-h: #3a5a91;
+    --db-azure:  #5aa2ff;
+    --db-az-l:   #8cc2ff;
+    --db-ice:    #c4e1ff;
+    --db-title:  #f0f5ff;
+    --db-muted:  #8d9ebd;
+    --db-grid:   rgba(140, 180, 255, .08);
+    --db-glow:   rgba(44, 99, 201, .45);
+    --db-fill:   rgba(90, 162, 255, .12);
+
+    --measure: 960px;
+    --gutter:  32px;
+    --ease:    cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 17px/1.6 var(--sans);
+}
+
+:focus-visible {
+    outline: 2px solid var(--strong);
+    outline-offset: 3px;
+}
+
+a { color: var(--strong) }
+
+/* --- Вступ --------------------------------------------------------------- */
+
+.hub {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 72px var(--gutter) 80px;
+}
+
+.hub h1 {
+    min-width: 0;
+    margin: 0;
+    color: var(--strong);
+    font: 650 3rem/1.05 var(--sans);
+    letter-spacing: -.03em;
+    overflow-wrap: break-word;
+    animation: rise .8s var(--ease) .05s both;
+}
+
+.hub-lead {
+    max-width: 46ch;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+    animation: rise .8s var(--ease) .15s both;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(12px) }
+    to   { opacity: 1; transform: none }
+}
+
+/* --- Плитки дисциплін ---------------------------------------------------- */
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+    margin: 44px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.courses li { animation: rise .8s var(--ease) both }
+.courses li:nth-child(1) { animation-delay: .25s }
+.courses li:nth-child(2) { animation-delay: .35s }
+.courses li:nth-child(n+3) { animation-delay: .45s }
+
+.course {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 100%;
+    min-height: 290px;
+    padding: 28px 28px 30px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform .5s var(--ease), border-color .3s ease, box-shadow .5s var(--ease);
+}
+
+.course::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity .5s ease;
+}
+
+.course:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -24px var(--shadow);
+}
+
+.c-mark {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    width: 64px;
+    height: 64px;
+    overflow: visible;
+}
+
+.c-name {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* Дослідження операцій */
+
+.course.is-or {
+    border-color: var(--or-line);
+    background: var(--or-bg);
+}
+
+.course.is-or::before {
+    background:
+        repeating-linear-gradient(45deg, var(--or-hatch) 0 1px, transparent 1px 7px),
+        radial-gradient(70% 65% at 22% 18%, var(--or-glow) 0%, transparent 70%);
+}
+
+/* подвійна мідна лінійка, як під шапкою курсу */
+.course.is-or::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: linear-gradient(180deg,
+        var(--or-copper) 0 2px, transparent 2px 3px, var(--or-cop-l) 3px 5px);
+}
+
+.course.is-or:hover { border-color: var(--or-line-h) }
+
+.is-or .c-mark .axes {
+    fill: none;
+    stroke: var(--or-dim);
+    stroke-width: 1.3;
+    opacity: .6;
+}
+
+.is-or .c-mark .region {
+    fill: var(--or-fill);
+    stroke: var(--or-cop-l);
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+}
+
+.is-or .c-mark .opt { fill: var(--or-cop-l) }
+
+.is-or .c-name {
+    color: var(--or-title);
+    font: 400 1.85rem/1.12 var(--serif);
+    letter-spacing: -.015em;
+}
+
+.is-or .c-who {
+    color: var(--or-dim);
+    font: italic 400 .98rem/1.5 var(--serif);
+}
+
+/* Бази даних та знань */
+
+.course.is-db {
+    border-color: var(--db-line);
+    background: var(--db-bg);
+}
+
+.course.is-db::before {
+    background:
+        linear-gradient(var(--db-grid) 1px, transparent 1px) -1px -1px / 28px 28px,
+        linear-gradient(90deg, var(--db-grid) 1px, transparent 1px) -1px -1px / 28px 28px,
+        radial-gradient(70% 65% at 22% 18%, var(--db-glow) 0%, transparent 70%);
+}
+
+.course.is-db::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--db-azure) 25%, var(--db-ice) 55%, transparent 95%);
+}
+
+.course.is-db:hover { border-color: var(--db-line-h) }
+
+.is-db .c-mark .db {
+    fill: none;
+    stroke: var(--db-az-l);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.is-db .c-mark .db ellipse { fill: var(--db-fill) }
+
+.is-db .c-mark .kg path {
+    fill: none;
+    stroke: var(--db-azure);
+    stroke-width: 1.2;
+    opacity: .8;
+}
+
+.is-db .c-mark .kg circle { fill: var(--db-ice) }
+
+.is-db .c-name {
+    color: var(--db-title);
+    font: 600 1.7rem/1.12 var(--db-display);
+    letter-spacing: -.02em;
+}
+
+.is-db .c-who {
+    color: var(--db-muted);
+    font: 400 .84rem/1.6 var(--mono);
+    font-variant-ligatures: none;
+}
+
+/* --- Підвал -------------------------------------------------------------- */
+
+footer {
+    border-top: 1px solid var(--line);
+    background: var(--bg-2);
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+footer .inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 26px var(--gutter) 30px;
+}
+
+footer p { margin: 0 }
+
+footer .org {
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+footer a { transition: color .25s ease }
+footer a:hover { color: var(--text) }
+
+/* --- Вузькі екрани ------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    body { font-size: 16px }
+
+    :root { --gutter: 18px }
+
+    .hub { padding-top: 40px; padding-bottom: 56px }
+
+    .hub h1 { font-size: 2.1rem }
+
+    .hub-lead { font-size: 1rem }
+
+    .courses { margin-top: 30px; gap: 14px }
+
+    .course {
+        min-height: 230px;
+        padding: 22px 22px 24px;
+    }
+
+    .c-mark { top: 22px; left: 22px; width: 52px; height: 52px }
+
+    .is-or .c-name { font-size: 1.55rem }
+    .is-db .c-name { font-size: 1.45rem }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .001s !important;
+        animation-delay: 0s !important;
+        transition-duration: .001s !important;
+    }
+}

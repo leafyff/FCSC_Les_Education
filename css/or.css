@@ -870,3 +870,20 @@ footer a:hover {
 
     .joke { border: 1px solid #ccc; page-break-inside: avoid }
 }
+
+/* --- Бічна панель дисциплін ---------------------------------------------- */
+
+/* Розкладку панелі задає css/shell.css, тут лише її кольори: темна, як
+   шапка, з мідною позначкою поточної дисципліни. */
+:root {
+    --rail-bg:     var(--bg);
+    --rail-line:   var(--bg-line);
+    --rail-text:   #b5a690;
+    --rail-dim:    #978873;
+    --rail-strong: #fff2e0;
+    --rail-accent: var(--copper-l);
+    --rail-hover:  rgba(232, 176, 106, .07);
+    --rail-active: rgba(201, 119, 47, .15);
+    --rail-sans:   var(--sans);
+    --rail-brand:  var(--serif);
+}

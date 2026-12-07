@@ -5,9 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Анекдоти — Дослідження операцій</title>
 <meta name="description" content="Анекдоти про дослідження операцій. Голосування: що більше лайків, то вище анекдот у списку.">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../css/or.css">
 </head>
 <body>
+
+<!-- Бічна панель дисциплін — однакова на всіх сторінках сайту.
+     Нова дисципліна: додайте <li> у кожну копію цієї панелі. -->
+<nav class="rail" aria-label="Дисципліни">
+  <a class="rail-brand" href="../index.html">
+    <img class="rail-logo" src="../img/fcsc-logo-or.png" width="200" height="62"
+         alt="Факультет комп’ютерних наук та кібернетики">
+    <span>Портал для допомоги студентам</span></a>
+  <div>
+    <p class="rail-label">Дисципліни</p>
+    <ul class="rail-list">
+      <li><a href="../or/index.html" aria-current="true">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3.5 2.5V20.5H21.5"/><path d="M3.5 20.5V11L9 6L17 7.5L20 20.5Z"/><circle cx="9" cy="6" r="1.5"/>
+      </svg>
+      <span>Дослідження операцій</span></a></li>
+      <li><a href="../db/index.html">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/>
+      </svg>
+      <span>Бази даних та знань</span></a></li>
+    </ul>
+  </div>
+  <p class="rail-foot">Факультет комп’ютерних наук та кібернетики, КНУ імені Тараса Шевченка</p>
+</nav>
+
+<div class="page">
 
 <header class="masthead">
   <div class="hatch"></div>
@@ -26,7 +54,7 @@
   </div>
 </header>
 
-<nav class="nav">
+<nav class="nav" aria-label="Розділи курсу">
   <div class="inner">
     <ul>
       <li><a href="index.html">Про курс</a></li>
@@ -160,6 +188,8 @@
        Taras Shevchenko National University of Kyiv</p>
   </div>
 </footer>
+
+</div>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 
