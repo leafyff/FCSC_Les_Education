@@ -462,6 +462,20 @@ code {
     text-decoration-color: var(--azure);
 }
 
+/* пасхалка: «67» біля Осьмака веде на img/67.gif */
+.staff .egg {
+    margin-left: 4px;
+    color: var(--muted);
+    font: 400 .8rem/1 var(--mono);
+    text-decoration-style: dotted;
+    text-decoration-color: var(--line-2);
+}
+
+.staff .egg:hover {
+    color: var(--azure-l);
+    text-decoration-color: var(--azure);
+}
+
 /* --- Оцінювання ---------------------------------------------------------- */
 
 .grades {
