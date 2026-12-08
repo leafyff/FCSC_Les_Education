@@ -175,6 +175,28 @@ body {
     box-shadow: 0 0 14px var(--glow);
 }
 
+/* пасхалка: «67» у правому верхньому куті шапки веде на img/67.gif;
+   майже невидиме, проявляється під мишкою або з клавіатури */
+.egg {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 1;
+    padding: 6px 8px;
+    color: var(--azure-l);
+    font: 400 .8rem/1 var(--mono);
+    text-decoration: none;
+    opacity: .07;
+    transition: opacity .3s ease;
+}
+
+.egg:hover { opacity: 1 }
+
+.egg:focus-visible {
+    opacity: 1;
+    transition: none;
+}
+
 .masthead .inner {
     display: flex;
     align-items: center;
@@ -459,20 +481,6 @@ code {
 
 .staff a:hover {
     color: var(--ice);
-    text-decoration-color: var(--azure);
-}
-
-/* пасхалка: «67» біля Осьмака веде на img/67.gif */
-.staff .egg {
-    margin-left: 4px;
-    color: var(--muted);
-    font: 400 .8rem/1 var(--mono);
-    text-decoration-style: dotted;
-    text-decoration-color: var(--line-2);
-}
-
-.staff .egg:hover {
-    color: var(--azure-l);
     text-decoration-color: var(--azure);
 }
 
@@ -832,7 +840,7 @@ code, .site-sub, .meta, .staff dt, .grades .n, .grades thead th,
         --azure: #000; --azure-l: #000;
     }
 
-    .nav, footer, .schema, .graph, .mark, .caret { display: none }
+    .nav, footer, .schema, .graph, .mark, .caret, .egg { display: none }
 
     .masthead { background: none; border-bottom: 1px solid var(--line) }
 
