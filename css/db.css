@@ -484,55 +484,6 @@ code {
     text-decoration-color: var(--azure);
 }
 
-/* --- Оцінювання ---------------------------------------------------------- */
-
-.grades {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    border-collapse: separate;
-    border-spacing: 0;
-    background: var(--ink-2);
-    overflow: hidden;
-    font-size: .95rem;
-}
-
-.grades th,
-.grades td {
-    padding: 11px 18px;
-    border-top: 1px solid var(--line);
-    text-align: left;
-    vertical-align: baseline;
-}
-
-.grades thead th {
-    border-top: 0;
-    background: var(--ink-3);
-    color: var(--muted);
-    font: 400 .8rem/1.4 var(--mono);
-}
-
-.grades .n {
-    width: 5.5em;
-    color: var(--azure-l);
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
-
-.grades .who { color: var(--muted) }
-
-.grades tfoot td {
-    color: var(--strong);
-    font-weight: 600;
-}
-
-.grades + p {
-    margin-top: .8rem;
-    color: var(--muted);
-    font-size: .92rem;
-}
-
 /* --- Перелік розділів на сторінці «Про курс» ----------------------------- */
 
 .sections {
@@ -747,7 +698,7 @@ footer a:hover { color: var(--ice) }
 
 /* Cascadia Code інакше малює «=>» стрілкою. Правило стоїть після всіх
    шорткатів font: шорткат скидає font-variant-ligatures до початкового. */
-code, .site-sub, .meta, .staff dt, .grades .n, .grades thead th,
+code, .site-sub, .meta, .staff dt,
 .m-num, .m-ext, .empty-q, .empty-r {
     font-variant-ligatures: none;
     font-feature-settings: "calt" 0, "liga" 0;
@@ -808,11 +759,6 @@ code, .site-sub, .meta, .staff dt, .grades .n, .grades thead th,
 
     .staff dt { margin-top: 10px }
     .staff dt:first-of-type { margin-top: 0 }
-
-    .grades th,
-    .grades td { padding: 10px 12px }
-
-    .grades .n { width: 3.5em }
 }
 
 /* --- Зменшена анімація --------------------------------------------------- */
