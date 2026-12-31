@@ -887,3 +887,36 @@ footer a:hover {
     --rail-sans:   var(--sans);
     --rail-brand:  var(--serif);
 }
+
+/* --- Переглядач .md ------------------------------------------------------ */
+
+/* Розкладку й елементи Markdown задає css/viewer.css, тут лише кольори та
+   шрифти теми. */
+:root {
+    --bar-bg:     var(--bg-nav);
+    --bar-line:   var(--bg-line);
+    --bar-text:   #b5a690;
+    --bar-strong: #fff2e0;
+
+    --md-bg:      var(--paper);
+    --md-text:    var(--text);
+    --md-strong:  var(--ink);
+    --md-muted:   var(--muted);
+    --md-line:    #ddd2c1;
+    --md-soft:    var(--rule-soft);
+    --md-accent:  var(--copper);
+    --md-link:    var(--link);
+    --md-link-h:  var(--link-h);
+    --md-code:    #f0e8da;
+    --md-mark:    rgba(255, 196, 0, .38);
+    --md-sans:    var(--sans);
+    --md-mono:    var(--mono);
+
+    --code-com:   #6f6458;
+    --code-key:   #8b3f18;
+    --code-str:   #3f6b35;
+    --code-num:   #7a3e86;
+    --code-fn:    #1f5c7a;
+    --code-type:  #0f6660;
+    --code-op:    #4a423a;
+}

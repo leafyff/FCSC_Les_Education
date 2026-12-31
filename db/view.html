@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk" class="viewer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Документ — Бази даних та знань</title>
+<meta name="description" content="Перегляд матеріалів з курсу «Бази даних та знань».">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../css/viewer.css">
+<link rel="stylesheet" href="../css/db.css">
+</head>
+<body>
+
+<!-- Переглядач .md файлів. Документ задає адреса:
+     view.html?f=materials/labs/lab-01.md
+     Як додати документ і що підтримується — README, «Перегляд .md файлів».
+     Дисципліни змінюють тут лише назву, лого й файл теми. -->
+
+<nav class="rail toc" id="toc" aria-label="Зміст документа">
+  <a class="rail-brand" href="../index.html">
+    <img class="rail-logo" src="../img/fcsc-logo-db.png" width="200" height="62"
+         alt="Факультет комп’ютерних наук та кібернетики"></a>
+  <div class="toc-head">
+    <p class="toc-title">Зміст</p>
+    <button type="button" class="toc-all" id="toc-all" hidden>згорнути все</button>
+  </div>
+  <div class="toc-body" id="toc-body"></div>
+</nav>
+<div class="toc-shade" id="toc-shade"></div>
+
+<div class="page">
+
+<header class="bar" id="bar">
+  <button type="button" class="bar-btn" id="toc-btn" aria-controls="toc" aria-expanded="true" title="Показати або сховати зміст">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    <span>Зміст</span></button>
+  <nav class="bar-path" aria-label="Розділ курсу">
+    <a href="index.html">Бази даних та знань</a>
+    <span class="bar-sep" aria-hidden="true">/</span>
+    <a id="back" href="index.html"></a>
+    <span class="bar-sep" aria-hidden="true">/</span>
+  </nav>
+  <span class="bar-name" id="doc-title"></span>
+  <button type="button" class="bar-btn" id="print" title="Надрукувати або зберегти як PDF">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+    <span>Друк</span></button>
+  <div class="bar-line" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <article class="md" id="doc" aria-busy="true">
+    <p class="md-status">Завантаження…</p>
+    <noscript><p class="md-status">Щоб показати документ, потрібен JavaScript.</p></noscript>
+  </article>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© Licensed by <a href="https://linktr.ee/les_fox">Oleksandr Drobiazko</a> <span id="year">2026</span></p>
+    <p class="org">Faculty of Computer Science and Cybernetics<br>
+       Taras Shevchenko National University of Kyiv</p>
+  </div>
+</footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../vendor/markdown-it/markdown-it.min.js"></script>
+<script src="../vendor/markdown-it-footnote/markdown-it-footnote.min.js"></script>
+<script src="../js/viewer.js"></script>
+
+</body>
+</html>

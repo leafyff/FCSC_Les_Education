@@ -1,0 +1,725 @@
+/* FCSC Les Education — переглядач .md файлів (view.html у теці дисципліни)
+   Ліворуч зміст документа, праворуч верхня смуга й сам документ.
+
+   Тут розкладка й вигляд елементів Markdown — такий, як у режимі читання
+   Obsidian. Кольори й шрифти — токени --bar-*, --md-*, --c-*, --code-*: нижче
+   нейтральні світлі значення, а кожна тема (or.css, db.css) перевизначає їх
+   під себе. Тому viewer.css підключається після shell.css і перед темою. */
+
+:root {
+    --toc-w:       320px;
+    --bar-h:       52px;
+
+    /* верхня смуга */
+    --bar-bg:      #1b1c1f;
+    --bar-line:    #2c2e33;
+    --bar-text:    #aeb0b6;
+    --bar-strong:  #f5f3ef;
+
+    /* документ */
+    --md-bg:       #ffffff;
+    --md-text:     #222222;
+    --md-strong:   #111111;
+    --md-muted:    #6b6b6b;
+    --md-line:     #dcdcdc;
+    --md-soft:     #f5f5f5;      /* шапка таблиці, парні рядки */
+    --md-accent:   #6c5ce0;
+    --md-link:     #5a48d0;
+    --md-link-h:   #3f2fb0;
+    --md-code:     #f3f3f5;
+    --md-mark:     rgba(255, 208, 0, .4);
+    --md-img:      transparent;  /* підкладка картинок із прозорим тлом */
+    --md-sans:     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+    --md-head:     var(--md-sans);
+    --md-mono:     ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+    /* виноски: червоний, зелений, синій — щоб робити з них і прозоре тло */
+    --c-blue:      7, 100, 203;
+    --c-cyan:      0, 115, 113;
+    --c-green:     6, 119, 50;
+    --c-orange:    164, 78, 0;
+    --c-red:       196, 33, 58;
+    --c-purple:    108, 70, 222;
+    --c-gray:      103, 103, 103;
+
+    /* підсвічування коду */
+    --code-com:    #6a6a6a;
+    --code-key:    #a02c7d;
+    --code-str:    #2f6f3a;
+    --code-num:    #8a4b08;
+    --code-fn:     #1f5fa8;
+    --code-type:   #0f6d72;
+    --code-op:     #444444;
+}
+
+/* довгий документ гортаємо миттєво: плавно через сотню екранів — це довго */
+html.viewer { scroll-behavior: auto }
+
+.viewer body { background: var(--md-bg) }
+
+/* --- Зміст ліворуч ------------------------------------------------------- */
+
+@media (min-width: 901px) {
+    .viewer body { grid-template-columns: var(--toc-w) minmax(0, 1fr) }
+    .viewer.toc-off body { grid-template-columns: minmax(0, 1fr) }
+    .viewer.toc-off .toc { display: none }
+}
+
+.viewer .toc {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.toc .rail-brand { padding: 16px 20px 14px }
+
+.toc .rail-logo { max-width: 156px }
+
+.toc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px 10px;
+    border-top: 1px solid var(--rail-line);
+}
+
+.toc-title {
+    margin: 0;
+    color: var(--rail-strong);
+    font: 600 .95rem/1.3 var(--rail-sans);
+}
+
+.toc-all {
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--rail-dim);
+    font: 400 .78rem/1.3 var(--rail-sans);
+    cursor: pointer;
+}
+
+.toc-all:hover { color: var(--rail-strong) }
+
+.toc-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 10px 28px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rail-line) transparent;
+}
+
+.toc-body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* вкладені розділи: відступ і напрямна лінія, як у «Структурі» Obsidian */
+.toc-body ul ul {
+    margin-left: 11px;
+    padding-left: 4px;
+    border-left: 1px solid var(--rail-line);
+}
+
+.toc-body .is-shut > ul { display: none }
+
+.toc-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+.toc-row a {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: var(--rail-text);
+    font: 400 .86rem/1.4 var(--rail-sans);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* без стрілки текст стає під текст сусідів, що її мають */
+.toc-row > a:first-child { margin-left: 22px }
+
+.toc-row a:hover {
+    background: var(--rail-hover);
+    color: var(--rail-strong);
+}
+
+.toc-row a[aria-current] {
+    background: var(--rail-active);
+    color: var(--rail-strong);
+    box-shadow: inset 2px 0 0 var(--rail-accent);
+}
+
+.toc-row a code,
+.toc-row a mark,
+.toc-row a strong,
+.toc-row a em {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+.toc-fold {
+    flex: none;
+    position: relative;
+    width: 22px;
+    height: 29px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rail-dim);
+    cursor: pointer;
+}
+
+.toc-fold::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 7px;
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    transition: transform .15s ease;
+}
+
+.toc-fold[aria-expanded="false"]::before { transform: translateX(-1px) rotate(-45deg) }
+
+.toc-fold:hover { color: var(--rail-strong) }
+
+.toc-none {
+    margin: 0;
+    padding: 5px 10px;
+    color: var(--rail-dim);
+    font-size: .86rem;
+}
+
+.toc-shade { display: none }
+
+/* --- Верхня смуга -------------------------------------------------------- */
+
+.bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: var(--bar-h);
+    padding: 6px 18px 6px 12px;
+    border-bottom: 1px solid var(--bar-line);
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    font: 400 .88rem/1.35 var(--md-sans);
+}
+
+.bar-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.bar-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bar-btn:hover {
+    background: rgba(255, 255, 255, .07);
+    color: var(--bar-strong);
+}
+
+.bar-path {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-path a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.bar-path a:hover { color: var(--bar-strong); text-decoration: underline }
+
+.bar-path #back:empty,
+.bar-path #back:empty + .bar-sep { display: none }
+
+.bar-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: -6px;           /* від риски стільки ж, скільки до неї */
+    overflow: hidden;
+    color: var(--bar-strong);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* поки малюються формули, по нижньому краю смуги росте лінія */
+.bar-line {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--rail-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: opacity .4s ease .2s;
+}
+
+.bar-line.is-done { opacity: 0 }
+
+/* --- Документ ------------------------------------------------------------ */
+
+/* плавна поява з теми тут зайва: поки малюються формули, вона б гальмувала */
+.viewer main {
+    max-width: 900px;
+    padding: 34px 32px 96px;
+    animation: none;
+}
+
+.md {
+    color: var(--md-text);
+    font: 400 1rem/1.6 var(--md-sans);
+    overflow-wrap: break-word;
+}
+
+.md > :first-child { margin-top: 0 }
+.md > :last-child  { margin-bottom: 0 }
+
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+    display: block;
+    margin: 1.9em 0 .6em;
+    padding: 0;
+    border: 0;
+    color: var(--md-strong);
+    font-family: var(--md-head);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -.005em;
+    text-wrap: balance;
+    scroll-margin-top: calc(var(--bar-h) + 16px);
+}
+
+.md h2::after { content: none }
+
+.md h1 { font-size: 1.8em; letter-spacing: -.015em }
+.md h2 { font-size: 1.5em }
+.md h3 { font-size: 1.28em }
+.md h4 { font-size: 1.12em }
+.md h5 { font-size: 1em }
+.md h6 { font-size: .92em; color: var(--md-muted) }
+
+.md h1 + h2, .md h2 + h3, .md h3 + h4, .md h4 + h5, .md h5 + h6 { margin-top: .9em }
+
+.md p { margin: 0 0 1em }
+
+.md strong { color: var(--md-strong); font-weight: 650 }
+
+.md a {
+    color: var(--md-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.md a:hover { color: var(--md-link-h) }
+
+.md mark {
+    padding: .05em .15em;
+    border-radius: 3px;
+    background: var(--md-mark);
+    color: inherit;
+}
+
+.md hr {
+    height: 0;
+    margin: 2.2em 0;
+    border: 0;
+    border-top: 2px solid var(--md-line);
+}
+
+.md-tag {
+    padding: .1em .6em .15em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--md-accent) 14%, transparent);
+    color: var(--md-link);
+    font-size: .88em;
+}
+
+.md img, .md video { max-width: 100%; height: auto }
+.md img[height], .md video[height] { height: auto }
+.md img { background: var(--md-img); vertical-align: middle }
+.md audio { width: 100% }
+.md .pdf { width: 100%; height: 80vh; border: 1px solid var(--md-line) }
+
+.md-lost {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px dashed var(--md-line);
+    border-radius: 6px;
+    color: var(--md-muted);
+    font-size: .88em;
+}
+
+/* списки з напрямними лініями у вкладених рівнях */
+.md ul, .md ol {
+    margin: 0 0 1em;
+    padding-left: 1.9em;
+}
+
+.md li { position: relative; margin: .3em 0 }
+.md li::marker { color: var(--md-muted) }
+.md li > p { margin: 0 0 .6em }
+.md li > ul, .md li > ol { position: relative; margin: .3em 0 }
+
+.md li > ul::before, .md li > ol::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1em;
+    border-left: 1px solid var(--md-line);
+}
+
+.md .task { list-style: none }
+
+.md .task > input {
+    position: absolute;
+    top: .32em;
+    left: -1.55em;
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    accent-color: var(--md-accent);
+}
+
+.md .task.is-done > input { opacity: 1 }
+
+.md .is-done, .md .is-done > p { color: var(--md-muted); text-decoration: line-through }
+
+/* закреслення не переходить на вкладені пункти: усередину inline-block воно не
+   поширюється, а скасувати його в нащадка не можна */
+.md .is-done > ul, .md .is-done > ol {
+    display: inline-block;
+    width: 100%;
+    color: var(--md-text);
+}
+
+.md blockquote {
+    margin: 0 0 1em;
+    padding: .1em 0 .1em 1.3em;
+    border-left: 3px solid var(--md-accent);
+}
+
+.md blockquote > :last-child { margin-bottom: 0 }
+
+/* --- Таблиці ------------------------------------------------------------- */
+
+/* ширша за сторінку таблиця прокручується сама */
+.md .table, .md pre, .md .math {
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-line) transparent;
+}
+
+.md .table {
+    margin: 0 0 1.2em;
+    overflow: auto hidden;
+}
+
+.md table {
+    border-collapse: collapse;
+    font-size: .95em;
+    line-height: 1.5;
+}
+
+.md th, .md td {
+    padding: .4em .8em;
+    border: 1px solid var(--md-line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: normal;
+}
+
+/* інакше вузький стовпець ламав би назву поля по літері */
+.md td code, .md th code { overflow-wrap: normal }
+
+.md th {
+    background: var(--md-soft);
+    color: var(--md-strong);
+    font-weight: 650;
+}
+
+/* --- Код ----------------------------------------------------------------- */
+
+.md code {
+    padding: .12em .38em;
+    border: 0;
+    border-radius: 4px;
+    background: var(--md-code);
+    color: inherit;
+    font: 400 .88em/1.5 var(--md-mono);
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+}
+
+.md .code { position: relative; margin: 0 0 1.1em }
+
+.md pre {
+    margin: 0 0 1.1em;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: var(--md-code);
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+.md .code > pre { margin: 0 }
+
+.md pre code {
+    display: block;
+    padding: 0;
+    background: none;
+    font-size: .87em;
+    line-height: 1.6;
+    overflow-wrap: normal;
+    white-space: pre;
+}
+
+.md .code-copy {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 4px 10px;
+    border: 1px solid var(--md-line);
+    border-radius: 6px;
+    background: var(--md-code);
+    color: var(--md-muted);
+    font: 400 .76rem/1.4 var(--md-sans);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .15s ease, color .15s ease;
+}
+
+.md .code:hover .code-copy,
+.md .code-copy:focus-visible { opacity: 1 }
+.md .code-copy:hover { color: var(--md-strong) }
+
+/* сенсорний екран наведення не має — кнопку видно завжди */
+@media (hover: none) { .md .code-copy { opacity: 1 } }
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--code-com); font-style: italic }
+.token.keyword, .token.atrule, .token.important, .token.boolean, .token.null { color: var(--code-key) }
+.token.string, .token.char, .token.attr-value, .token.regex, .token.inserted, .token.url { color: var(--code-str) }
+.token.number, .token.constant, .token.symbol, .token.variable { color: var(--code-num) }
+.token.function, .token.selector, .token.attr-name, .token.property { color: var(--code-fn) }
+.token.class-name, .token.builtin, .token.tag, .token.type { color: var(--code-type) }
+.token.operator, .token.punctuation, .token.entity { color: var(--code-op) }
+.token.deleted { color: rgb(var(--c-red)) }
+
+/* --- Формули ------------------------------------------------------------- */
+
+/* до того як MathJax дійде до формули, на її місці видно запис TeX */
+.md .math:not(.is-drawn), .toc .math:not(.is-drawn) { opacity: .55 }
+
+.md .math.is-block, .md .math.is-wide {
+    display: block;
+    margin: 1em 0;
+    padding: 6px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-align: center;
+}
+
+.md .math.is-block mjx-container, .toc .math mjx-container { margin: 0 !important }
+
+.md li > .math.is-block { margin: .6em 0 }
+
+/* --- Виноски > [!note] --------------------------------------------------- */
+
+.callout {
+    --c: var(--c-blue);
+    margin: 0 0 1.1em;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: rgba(var(--c), .1);
+}
+
+.callout.is-cyan   { --c: var(--c-cyan) }
+.callout.is-green  { --c: var(--c-green) }
+.callout.is-orange { --c: var(--c-orange) }
+.callout.is-red    { --c: var(--c-red) }
+.callout.is-purple { --c: var(--c-purple) }
+.callout.is-gray   { --c: var(--c-gray) }
+
+.callout-title {
+    display: flex;
+    gap: 9px;
+    color: rgb(var(--c));
+    font-weight: 650;
+}
+
+.callout-title strong { color: inherit }
+
+.callout-ico {
+    flex: none;
+    width: 1.12em;
+    height: 1.12em;
+    margin-top: .24em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+summary.callout-title { cursor: pointer; list-style: none }
+summary.callout-title::-webkit-details-marker { display: none }
+
+summary.callout-title::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: .5em 4px 0;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform .15s ease;
+}
+
+details[open] > summary.callout-title::after { transform: rotate(45deg) }
+
+.md .callout-body > :first-child { margin-top: .45em }
+.md .callout-body > :last-child  { margin-bottom: 0 }
+
+/* --- Виноски знизу [^1] --------------------------------------------------- */
+
+.md .footnotes-sep { margin-bottom: 1.2em }
+.md .footnotes { color: var(--md-muted); font-size: .92em }
+.md .footnote-ref a, .md .footnote-backref { text-decoration: none }
+.md :target { scroll-margin-top: calc(var(--bar-h) + 16px) }
+
+.md .diagram { padding: 0; background: none; text-align: center }
+
+/* --- Завантаження й помилки ---------------------------------------------- */
+
+.md-status { color: var(--md-muted) }
+
+.md-status-title {
+    margin: 0 0 .4em !important;
+    color: var(--md-strong);
+    font: 650 1.3em/1.3 var(--md-head);
+}
+
+.is-empty #toc-btn, .is-empty #print, .is-empty .bar-line, .is-empty .bar-sep:last-child { display: none }
+.is-empty .bar-path { margin-left: 10px }
+
+/* --- Вузькі екрани: зміст виїжджає поверх документа ---------------------- */
+
+@media (max-width: 900px) {
+    .viewer .toc {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 40;
+        display: flex;
+        width: min(86vw, 340px);
+        height: auto;
+        border-right: 1px solid var(--rail-line);
+        border-bottom: 0;
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform .28s var(--rail-ease), visibility 0s .28s;
+    }
+
+    .toc-open .toc {
+        transform: none;
+        visibility: visible;
+        transition: transform .28s var(--rail-ease);
+    }
+
+    .toc-open .toc-shade {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: block;
+        background: rgba(0, 0, 0, .5);
+    }
+
+    .toc-open body { overflow: hidden }
+
+    .toc .rail-brand { padding: 14px 18px 12px }
+
+    /* палець ширший за мишку */
+    .toc-row a { padding: 8px 10px; font-size: .92rem }
+    .toc-fold { width: 30px; height: 37px }
+    .toc-fold::before { top: 14px; left: 12px }
+    .toc-row > a:first-child { margin-left: 30px }
+
+    .bar { gap: 10px; padding: 6px 10px }
+    .bar-path.has-back > :not(#back) { display: none }      /* лишається тільки розділ */
+    #print span { display: none }
+
+    .viewer main { padding: 24px 18px 72px }
+}
+
+@media (max-width: 480px) {
+    #toc-btn span { display: none }
+    .md h1 { font-size: 1.55em }
+    .md h2 { font-size: 1.35em }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .viewer .toc, .toc-open .toc, .toc-fold::before { transition: none }
+}
+
+/* --- Друк ---------------------------------------------------------------- */
+
+@media print {
+    .viewer .bar, .viewer .toc, .toc-open .toc-shade, .viewer footer, .md .code-copy { display: none }
+
+    html.viewer, .viewer body, .viewer .page { display: block; background: #fff }
+
+    .viewer main { max-width: none; padding: 0 }
+
+    /* з таким кеглем на аркуш А4 вміщується стільки ж, скільки на екран */
+    .md { font-size: 10pt }
+
+    .md a { color: inherit }
+
+    .md pre, .md code { white-space: pre-wrap; overflow-wrap: anywhere }
+
+    .md .table, .md .math.is-block, .md pre { overflow: visible }
+
+    .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { break-after: avoid }
+
+    .md tr, .md img, .md .math.is-block, .callout, .md pre { break-inside: avoid }
+
+    .md mark, .md th, .callout, .md code, .md pre { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}

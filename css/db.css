@@ -694,6 +694,50 @@ footer .org {
 footer a { color: var(--azure-l) }
 footer a:hover { color: var(--ice) }
 
+/* --- Переглядач .md ------------------------------------------------------ */
+
+/* Розкладку й елементи Markdown задає css/viewer.css, тут лише кольори та
+   шрифти теми. */
+:root {
+    --bar-bg:     var(--ink-2);
+    --bar-line:   var(--line);
+    --bar-text:   var(--soft);
+    --bar-strong: var(--strong);
+
+    --md-bg:      var(--ink-1);
+    --md-text:    var(--text);
+    --md-strong:  var(--strong);
+    --md-muted:   var(--muted);
+    --md-line:    var(--line-2);
+    --md-soft:    var(--ink-3);
+    --md-accent:  var(--azure);
+    --md-link:    var(--azure-l);
+    --md-link-h:  var(--ice);
+    --md-code:    var(--ink-3);
+    --md-mark:    rgba(255, 208, 0, .3);
+    --md-img:     #fff;         /* чорні лінії схем на темному тлі зникали б */
+    --md-sans:    var(--sans);
+    --md-head:    var(--display);
+    --md-mono:    var(--mono);
+
+    /* виноски: ті самі відтінки, що в темній темі Obsidian */
+    --c-blue:     94, 164, 255;
+    --c-cyan:     83, 223, 221;
+    --c-green:    68, 207, 110;
+    --c-orange:   233, 151, 63;
+    --c-red:      251, 100, 106;
+    --c-purple:   180, 148, 255;
+    --c-gray:     170, 180, 198;
+
+    --code-com:   #8595b5;
+    --code-key:   #8cc2ff;
+    --code-str:   #9fdcb0;
+    --code-num:   #f2b98c;
+    --code-fn:    #cbb6ff;
+    --code-type:  #7fd6df;
+    --code-op:    var(--soft);
+}
+
 /* --- Моноширинний текст без лігатур -------------------------------------- */
 
 /* Cascadia Code інакше малює «=>» стрілкою. Правило стоїть після всіх
@@ -780,8 +824,9 @@ code, .site-sub, .meta, .staff dt,
 
 @media print {
     :root {
+        color-scheme: light;        /* інакше поля аркуша чорні */
         --ink-0: #fff; --ink-1: #fff; --ink-2: #fff; --ink-3: #fff;
-        --text: #000; --strong: #000; --muted: #333;
+        --text: #000; --strong: #000; --soft: #222; --muted: #333; --ice: #222;
         --line: #bbb; --line-2: #999;
         --azure: #000; --azure-l: #000;
     }
@@ -791,4 +836,16 @@ code, .site-sub, .meta, .staff dt,
     .masthead { background: none; border-bottom: 1px solid var(--line) }
 
     .masthead::after, h2::after { display: none }
+
+    /* переглядач .md: темні відтінки на білому папері */
+    :root {
+        --md-mark: #ffe98a;
+        --md-code: #f2f4f8; --md-soft: #eef1f6;
+        --c-blue: 7, 100, 203; --c-cyan: 0, 115, 113; --c-green: 6, 119, 50;
+        --c-orange: 164, 78, 0; --c-red: 196, 33, 58; --c-purple: 108, 70, 222; --c-gray: 103, 103, 103;
+        --code-com: #6a6a6a; --code-key: #1f4fa8; --code-str: #2f6f3a; --code-num: #8a4b08;
+        --code-fn: #6a3fb5; --code-type: #0f6d72; --code-op: #333;
+    }
+
+    .md .diagram svg { filter: invert(1) hue-rotate(180deg) }
 }
