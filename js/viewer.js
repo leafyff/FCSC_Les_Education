@@ -30,6 +30,16 @@
     other:      ["other.html",      "Інше"]
   };
 
+  /* Obsidian пише над текстом ім'я файла. На сайті імена короткі й латиницею,
+     тому practice-03.md підписуємо «Практичне заняття 3». */
+  const FILES = { lecture: "Лекція", practice: "Практичне заняття", lab: "Лабораторна робота", project: "Проєкт" };
+
+  function nameOf(file) {
+    const m = /^([a-z]+)(?:-0*(\d+))?$/.exec(file);
+    if (m && Object.hasOwn(FILES, m[1])) return FILES[m[1]] + (m[2] ? " " + m[2] : "");
+    return /[^\x00-\x7F]/.test(file) ? file : "";            // своє ім'я кирилицею лишаємо як є
+  }
+
   function el(tag, cls, text) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -500,7 +510,7 @@
     const top = el("ul", "toc-list");
     const stack = [{ level: 0, box: top, item: null }];
     heads = Array.from(doc.querySelectorAll("h1, h2, h3, h4, h5, h6"))
-      .filter(function (h) { return h.textContent.trim() && !h.closest(".callout, blockquote"); })
+      .filter(function (h) { return h.textContent.trim() && !h.closest(".callout, blockquote, .md-title"); })
       .map(function (h) {
         /* рівні можуть починатися з ### і перестрибувати — дивимося лише, хто глибший */
         const level = Number(h.localName[1]);
@@ -851,8 +861,14 @@
     doc.replaceChildren(box.content);
     doc.removeAttribute("aria-busy");
 
-    const first = doc.querySelector("h1");
-    const title = named || (first && first.textContent.trim()) || decode(url.pathname.split("/").pop()).replace(/\.md$/i, "");
+    /* назва: title із властивостей → ім'я файла й тема (єдиний заголовок #) → перший # */
+    const file = decode(url.pathname.split("/").pop()).replace(/\.md$/i, "");
+    const tops = doc.querySelectorAll("h1"), topic = tops.length ? tops[0].textContent.trim() : "";
+    let own = named ? "" : nameOf(file);
+    if (plain(topic).startsWith(plain(own))) own = "";       // «# Лабораторна робота №5…» уже все каже
+    const title = named || (own && tops.length === 1 ? own + ". " + topic : own) || topic || file;
+    const over = own || (tops.length ? "" : named);          // те, чого немає в самому тексті
+    if (over) doc.prepend(el("h1", "md-title", over));
     const name = document.getElementById("doc-title");
     name.textContent = name.title = title;                   // довгу назву обрізано, цілу видно в підказці
     document.title = title + document.title.slice(document.title.indexOf(" — "));

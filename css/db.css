@@ -548,6 +548,8 @@ code {
 }
 
 .materials li {
+    display: flex;
+    align-items: baseline;
     animation: rise .5s var(--ease) both;
 }
 
@@ -565,6 +567,8 @@ code {
 
 .materials .row {
     position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     align-items: baseline;
     gap: 14px;
@@ -620,9 +624,24 @@ code {
     transition: border-color .3s ease, color .3s ease;
 }
 
-.materials a.row:hover .m-ext {
+.materials a.row:hover .m-ext,
+.materials a.m-ext:hover {
     border-color: var(--azure);
     color: var(--azure-l);
+}
+
+/* друге посилання в рядку — той самий матеріал окремим файлом (pdf);
+   плашка маленька, тому натискати можна й довкола неї */
+.materials a.m-ext {
+    position: relative;
+    margin-right: 18px;
+    text-decoration: none;
+}
+
+.materials a.m-ext::before {
+    content: "";
+    position: absolute;
+    inset: -14px -18px -14px -9px;
 }
 
 /* матеріал ще не завантажено: рядок без посилання. Назва трохи

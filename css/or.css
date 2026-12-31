@@ -402,6 +402,8 @@ code {
 }
 
 .materials li {
+    display: flex;
+    align-items: baseline;
     border-bottom: 1px solid var(--rule);
     animation: rowin .55s var(--ease) both;
 }
@@ -427,6 +429,8 @@ code {
 
 .materials .row {
     position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     align-items: baseline;
     gap: 14px;
@@ -488,9 +492,24 @@ code {
     transition: border-color .35s ease, color .35s ease;
 }
 
-.materials a.row:hover .m-ext {
+.materials a.row:hover .m-ext,
+.materials a.m-ext:hover {
     border-color: var(--copper);
     color: var(--copper);
+}
+
+/* друге посилання в рядку — той самий матеріал окремим файлом (pdf);
+   плашка маленька, тому натискати можна й довкола неї */
+.materials a.m-ext {
+    position: relative;
+    margin-right: 12px;
+    text-decoration: none;
+}
+
+.materials a.m-ext::before {
+    content: "";
+    position: absolute;
+    inset: -15px -12px -15px -10px;
 }
 
 /* --- Перелік розділів на головній ---------------------------------------- */
