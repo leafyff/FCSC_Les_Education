@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Лабораторні — Бази даних та знань</title>
-<meta name="description" content="Лабораторні роботи з курсу «Бази даних та знань».">
+<meta name="description" content="Лабораторні роботи та проєкт з курсу «Бази даних та знань».">
 <link rel="stylesheet" href="../css/shell.css">
 <link rel="stylesheet" href="../css/db.css">
 </head>
@@ -91,19 +91,20 @@
 <main>
 
   <h1>Лабораторні роботи</h1>
-  <p class="meta">7 робіт, разом 66 балів</p>
+  <p class="meta">5 робіт (30 балів) і проєкт (20 балів)</p>
 
   <div class="note important">
-    <p><strong>Як здавати.</strong> Кожна робота має практичну і теоретичну частини.</p>
+    <p><strong>Важливо!</strong> Для автоматичної обробки робіт:</p>
     <ul>
-      <li>На виконання роботи — місяць від дня, коли її опубліковано в Google Classroom.</li>
-      <li>Практична частина — звіт у форматі <strong>pdf</strong>, його прикріплюють
-          у Google Classroom. Звіт перевіряють і оцінюють окремо, без захисту.</li>
-      <li>Теоретичну частину захищають після здачі практичної, на практичному занятті,
-          викладачеві-практику: питання щодо звіту й теоретичні запитання.
-          Кожна правильна й чітка відповідь — 1 бал.</li>
-      <li>Базу даних з лабораторної №1 використовуватимуть наступні роботи, тож
-          проєктуйте її уважно: що більше в ній таблиць і даних, то легше далі.</li>
+      <li>Лабораторні роботи та проєкт прикріпляйте у Google Classroom курсу</li>
+      <li>Приймаються <strong>лише</strong> pdf файли! (За потреби як додаток прикріпляйте файли програм
+          <code>.sql</code>, <code>.py</code>, <code>.ipynb</code>, <code>.js</code>,
+          <code>.json</code> чи інші — назва файлу має містити ваше прізвище)</li>
+      <li>Назва файлу: <code>Лабораторна_{Номер}_{Прізвище}_{Варіант}.pdf</code>,
+          наприклад <code>Лабораторна_4_Мельник_11.pdf</code></li>
+      <li>Для проєкту аналогічно <code>Проєкт_{Прізвище}_{Варіант}.pdf</code>,
+          наприклад <code>Проєкт_Мельник_11.pdf</code></li>
+      <li>За недотримання цих умов бал буде знижено!</li>
     </ul>
   </div>
 
@@ -113,46 +114,50 @@
   <ol class="materials">
     <li><span class="row is-missing"><!-- lab-01.pdf -->
       <span class="m-num">01</span>
-      <span class="m-title">Проєктування власної бази даних
-        <span class="m-author">5 балів: практична частина 2, теоретична 3. Своя предметна область на весь семестр, СКБД (pgAdmin 4 або DBeaver), щонайменше 4 таблиці з реальними даними</span></span>
+      <span class="m-title">Основи первинної обробки БД
+        <span class="m-author">5 балів, видача на занятті №1, здача до заняття №5</span>
+        <span class="m-author">Сира база даних за варіантом у pgAdmin 4 або DBeaver: вибір типів даних, статистика бази, EERD з усіма типами зв’язків, RSD, запити реляційною алгеброю — по 1 балу</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
     <li><span class="row is-missing"><!-- lab-02.pdf -->
       <span class="m-num">02</span>
-      <span class="m-title">Діаграми ERD, EERD та RSD
-        <span class="m-author">10 балів: практична частина 3, теоретична 7. Діаграми для своєї бази з усіма типами зв’язків: 1–1, 1–N, N–M, сильний і слабкий; схема й статистика бази в СКБД</span></span>
+      <span class="m-title">SQL та нормалізація
+        <span class="m-author">10 балів, видача на занятті №6, здача до заняття №10</span>
+        <span class="m-author">Очищення сирої бази (1), нормалізація всіх таблиць до 4НФ і silver layer (3), gold layer з дата-мартами (1), обґрунтування нормальних форм (2), відповіді на запитання по БД за допомогою SQL (3)</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
     <li><span class="row is-missing"><!-- lab-03.pdf -->
       <span class="m-num">03</span>
-      <span class="m-title">Робота з SQL-запитами
-        <span class="m-author">20 балів: практична частина 7, теоретична 13. Набір запитів за варіантом на своїй базі, аж до віконних функцій; на захисті — власні запити до спільної таблиці</span></span>
+      <span class="m-title">Адміністрування та ORM
+        <span class="m-author">5 балів, видача на занятті №8, здача до заняття №12</span>
+        <span class="m-author">База з лабораторної №2 без pgAdmin і DBeaver. Консоль (2): psql, ролі, транзакції, резервна копія, програма мовою Python. ORM (3): таблиці й зв’язки класами, зміна даних, запити</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
     <li><span class="row is-missing"><!-- lab-04.pdf -->
       <span class="m-num">04</span>
-      <span class="m-title">Нормалізація бази даних
-        <span class="m-author">16 балів: практична частина 6, теоретична 10. Згенеровані ненормалізовані дані за варіантом: нормалізація від 1НФ до 4НФ, шари Bronze / Silver / Gold (Medallion Architecture), аналіз очищених даних</span></span>
+      <span class="m-title">Обробка NoSQL в MongoDB
+        <span class="m-author">5 балів, видача на занятті №10, здача до заняття №14</span>
+        <span class="m-author">Сирі документи JSON: очищення, єдина структура, CRUD-операції, індекси (3); аналітика через aggregation pipeline (2)</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
     <li><span class="row is-missing"><!-- lab-05.pdf -->
       <span class="m-num">05</span>
-      <span class="m-title">Адміністрування бази даних з Python
-        <span class="m-author">5 балів: практична частина 3, теоретична 2. Консольна програма на psycopg2: запити з файлів і вручну, захищене з’єднання, логування; підключення через psql</span></span>
-      <span class="m-ext">буде додано</span></span></li>
-
-    <li><span class="row is-missing"><!-- lab-06.pdf -->
-      <span class="m-num">06</span>
-      <span class="m-title">NoSQL: MongoDB, JSON, BSON, YAML
-        <span class="m-author">5 балів: практична частина 3, теоретична 2. Документи з різними типами даних і CRUD-операції в консолі mongosh</span></span>
-      <span class="m-ext">буде додано</span></span></li>
-
-    <li><span class="row is-missing"><!-- lab-07.pdf -->
-      <span class="m-num">07</span>
-      <span class="m-title">Бази знань: RDF і SPARQL
-        <span class="m-author">5 балів: практична частина 3, теоретична 2. Факти предметної області у вигляді RDF-трійок, коди Wikidata, запити SPARQL</span></span>
+      <span class="m-title">Бази знань
+        <span class="m-author">5 балів, видача на занятті №11, здача до заняття №14</span>
+        <span class="m-author">Wikidata у браузері: граф знань із RDF-трійок (2), запити SPARQL (2), логічне виведення (1)</span></span>
       <span class="m-ext">буде додано</span></span></li>
   </ol>
+
+  <h2>Проєкт</h2>
+
+  <!-- Файл із технічним завданням — materials/labs/project.pdf -->
+  <ul class="materials">
+    <li><span class="row is-missing"><!-- project.pdf -->
+      <span class="m-title">Застосунок із базою даних або базою знань
+        <span class="m-author">20 балів, обов’язковий, видача на занятті №9, захист на занятті №14</span>
+        <span class="m-author">Умовне замовлення за повним технічним завданням, наприклад сайт для бібліотеки. Застосунок запускається через Docker. Здаються код, схема бази даних та інструкція із запуску</span></span>
+      <span class="m-ext">буде додано</span></span></li>
+  </ul>
 
 </main>
 
