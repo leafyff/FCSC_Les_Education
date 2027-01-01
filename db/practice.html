@@ -91,67 +91,91 @@
 <main>
 
   <h1>Практичні заняття</h1>
-  <p class="meta">14 занять, з них 3 резервні: теми, видача лабораторних робіт і проєкту, колоквіум, захист проєктів</p>
+  <p class="meta">матеріали за темами та план занять</p>
 
-  <!-- Коли файл покладено в materials/practice/, замініть
-       <span class="row is-missing"> на <a class="row" href="view.html?f=materials/practice/practice-NN.md">,
-       закривний </span> на </a>, а "буде додано" на "md". -->
+  <h2>Матеріали за темами</h2>
+
+  <p>Один файл — одна тема. На занятті може бути кілька тем, а велика тема може
+     тривати кілька занять. У прикладах відповіді приховано: наведіть мишку або
+     натисніть на смужку, щоб перевірити себе.</p>
+
+  <!-- topic-NN.md — копія нотатки "N. Назва.md" із доданою властивістю title, картинки — в extra/.
+       Щоб додати тему: скопіюйте один <li>, змініть номер, назву та ім'я файла,
+       а в плані занять нижче замініть "буде додано" на номери тем. -->
   <ol class="materials">
-    <li><span class="row is-missing"><!-- practice-01.md -->
+    <li><a class="row" href="view.html?f=materials/practice/topic-01.md">
+      <span class="m-num">01</span>
+      <span class="m-title">Основні поняття баз даних
+        <span class="m-author">Предметна область, сутність, атрибут, зв’язок. База даних, СКБД і клієнт. Дані та знання. Ієрархічна, мережева та реляційна моделі</span></span>
+      <span class="m-ext">md</span></a></li>
+
+    <li><a class="row" href="view.html?f=materials/practice/topic-02.md">
+      <span class="m-num">02</span>
+      <span class="m-title">Реляційна модель
+        <span class="m-author">Відношення, домен, кортеж, NULL. Суперключ, потенційний, первинний і зовнішній ключі, пошук усіх ключів. Цілісність даних</span></span>
+      <span class="m-ext">md</span></a></li>
+  </ol>
+
+  <h2>План занять</h2>
+
+  <p>14 занять, з них 3 резервні.</p>
+
+  <ol class="materials">
+    <li><span class="row">
       <span class="m-num">01</span>
       <span class="m-title">Вступ та основні поняття
         <span class="m-author">Про курс: оцінювання, лабораторні роботи, колоквіум, проєкт, терміни здачі, правила використання ШІ. База даних, база знань, СКБД, предметна область, сутність, атрибут. Моделі даних: ієрархічна, мережева, реляційна; ключі. Встановлення PostgreSQL, підключення клієнта, імпорт .csv</span></span>
-      <span class="m-ext">буде додано</span></span></li>
+      <span class="m-ext">теми 1, 2</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-02.md -->
+    <li><span class="row is-missing">
       <span class="m-num">02</span>
       <span class="m-title">Моделювання даних
         <span class="m-author">Типи даних у PostgreSQL та їх вибір. Діаграми ERD, EERD, UML, RSD; логічна й фізична ERD; спеціалізація та узагальнення. Нотації Чена й Crow’s Foot, оглядово Баркера й Бахмана. Типи сутностей, атрибутів і зв’язків: 1–1, 1–N, N–M, сильний і слабкий. Перехід від ERD до таблиць</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-03.md -->
+    <li><span class="row is-missing">
       <span class="m-num">03</span>
       <span class="m-title">Реляційна алгебра
         <span class="m-author">Вибірка σ, проєкція π, перейменування ρ, об’єднання ∪, різниця −, декартів добуток ×, перетин ∩, з’єднання ⋈, ділення ÷, зовнішні з’єднання, групування й агрегація γ. Дерево запиту, відповідність операцій командам SQL, реляційне числення, основні теореми БД. Задачі в RelaX. Видача лабораторної №1</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-04.md -->
+    <li><span class="row is-missing">
       <span class="m-num">04</span>
       <span class="m-title">Основи SQL
         <span class="m-author">Групи команд DDL, DML, DCL, TCL. CREATE TABLE, ALTER TABLE, DROP TABLE; обмеження цілісності: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT. INSERT, UPDATE, DELETE. SELECT, DISTINCT, WHERE, LIKE, CASE WHEN, ORDER BY, LIMIT. COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING. Робота з NULL</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-05.md -->
+    <li><span class="row is-missing">
       <span class="m-num">05</span>
       <span class="m-title">SQL для кількох таблиць
         <span class="m-author">INNER / LEFT / RIGHT / FULL / CROSS / SELF JOIN; UNION, INTERSECT, EXCEPT; вкладені запити, EXISTS; CAST, рядки й дати. Швидкість запитів: індекси, EXPLAIN ANALYZE. На самоопрацювання: CTE (WITH) і віконні функції</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-06.md -->
+    <li><span class="row is-missing">
       <span class="m-num">06</span>
       <span class="m-title">Нормалізація
         <span class="m-author">Надлишковість даних і аномалії. Функціональні, часткові, транзитивні й багатозначні залежності, пошук потенційних ключів. Нормальні форми від 0НФ до 4НФ, оглядово 5НФ і 6НФ. Декомпозиція без втрат</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-07.md -->
+    <li><span class="row is-missing">
       <span class="m-num">07</span>
       <span class="m-title">Шари даних та хмарні сервіси
         <span class="m-author">Medallion Architecture: bronze, silver, gold. Очищення даних. VIEW, MATERIALIZED VIEW, зіркова схема, Data Mart, маскування персональних даних. Структуровані, напівструктуровані й неструктуровані дані. Data Warehouse, Data Lake, Data Lakehouse. Хмарні сервіси IaaS, PaaS, FaaS, DaaS; Data Engineering, Data Mining, Data Science. Конвеєр даних, Apache Airflow. Видача лабораторної №2</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-08.md -->
+    <li><span class="row is-missing">
       <span class="m-num">08</span>
       <span class="m-title">Транзакції, адміністрування та ORM
         <span class="m-author">BEGIN, COMMIT, ROLLBACK, властивості ACID. psql; ролі та права доступу: CREATE ROLE, GRANT, REVOKE. psycopg 3: з’єднання, курсори, параметризовані запити, захист від SQL-ін’єкцій. ORM на прикладі SQLAlchemy. На самоопрацювання: резервне копіювання, логування, паролі поза кодом, Docker, рівні ізоляції, VACUUM. Видача лабораторної №3 та проєкту</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-09.md -->
+    <li><span class="row is-missing">
       <span class="m-num">09</span>
       <span class="m-title">Нереляційні бази даних
         <span class="m-author">Види NoSQL, робота з напівструктурованими й неструктурованими даними. MongoDB: документ, колекція, JSON, BSON; вкладення або посилання; CRUD-операції, aggregation pipeline, індекси. YAML для конфігурацій. Видача лабораторної №4</span></span>
       <span class="m-ext">буде додано</span></span></li>
 
-    <li><span class="row is-missing"><!-- practice-10.md -->
+    <li><span class="row is-missing">
       <span class="m-num">10</span>
       <span class="m-title">Бази знань
         <span class="m-author">Чим база знань відрізняється від бази даних. Особиста база знань в Obsidian або Evernote. RDF-трійки, графи знань, онтології (RDFS, OWL), логічне виведення. SPARQL на прикладі Wikidata. Видача лабораторної №5</span></span>

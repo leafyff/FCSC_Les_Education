@@ -502,6 +502,39 @@
     });
   }
 
+  /* Спойлер, як у відгуках Steam: <span class="spoiler">відповідь</span>.
+     Мишка показує текст, поки стоїть на ньому, а натискання (також палець,
+     Enter і пробіл) лишає його відкритим. */
+  function setSpoiler(s, open) {
+    s.classList.toggle("is-open", open);
+    s.setAttribute("aria-expanded", String(open));
+    if (open) { s.removeAttribute("aria-label"); } else { s.setAttribute("aria-label", "Приховано, натисніть, щоб показати"); }
+  }
+
+  function addSpoilers(root) {
+    root.querySelectorAll(".spoiler").forEach(function (s) {
+      s.tabIndex = 0;
+      s.setAttribute("role", "button");
+      /* у клітинці закриваємо всю її ширину: довжина смужки підказувала б відповідь */
+      const cell = s.closest("td");
+      if (cell && cell.textContent.trim() === s.textContent.trim()) s.classList.add("is-cell");
+      setSpoiler(s, false);
+      s.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") s.classList.add("is-near"); });
+      s.addEventListener("pointerleave", function () { s.classList.remove("is-near"); });
+      s.addEventListener("click", function (e) {
+        const open = s.classList.contains("is-open");
+        if (open && (e.target.closest("a, button") || !getSelection().isCollapsed)) return;   // посилання, "Копіювати" або виділення
+        e.preventDefault();
+        setSpoiler(s, !open);
+      });
+      s.addEventListener("keydown", function (e) {
+        if (e.target !== s || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        setSpoiler(s, !s.classList.contains("is-open"));
+      });
+    });
+  }
+
   /* --- Зміст ліворуч ------------------------------------------------------ */
 
   let heads = [];                                            // { h, link, up } у порядку документа
@@ -858,6 +891,7 @@
     fixLinks(box.content, url);
     const pictures = fixMedia(box.content, url);
     addCopyButtons(box.content);
+    addSpoilers(box.content);
     doc.replaceChildren(box.content);
     doc.removeAttribute("aria-busy");
 

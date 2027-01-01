@@ -28,6 +28,7 @@
     --md-link-h:   #3f2fb0;
     --md-code:     #f3f3f5;
     --md-mark:     rgba(255, 208, 0, .4);
+    --md-spoiler:  #2b2c30;
     --md-img:      transparent;  /* підкладка картинок із прозорим тлом */
     --md-sans:     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
     --md-head:     var(--md-sans);
@@ -620,6 +621,32 @@ details[open] > summary.callout-title::after { transform: rotate(45deg) }
 .md .callout-body > :first-child { margin-top: .45em }
 .md .callout-body > :last-child  { margin-bottom: 0 }
 
+/* --- Спойлер <span class="spoiler"> --------------------------------------- */
+
+.md .spoiler {
+    padding: .1em .4em;
+    border-radius: 4px;
+    background: var(--md-spoiler);
+    color: #fff;
+    cursor: pointer;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color .12s ease;
+}
+
+.md .spoiler.is-cell { display: block }
+.md div.spoiler { margin: 0 0 1.1em; padding: 12px 16px }
+.md div.spoiler > :last-child { margin-bottom: 0 }
+.md .spoiler.is-open { background: rgba(128, 128, 128, .14); color: inherit }
+
+@media screen {
+    /* на смужці код і посилання мають колір її тексту, а закрита ховає все */
+    .md .spoiler:not(.is-open) * { background: none !important; color: inherit !important }
+    .md .spoiler:not(.is-open, .is-near) { color: transparent; -webkit-user-select: none; user-select: none }
+    .md .spoiler:not(.is-open, .is-near) * { border-color: transparent !important }
+    .md .spoiler:not(.is-open, .is-near) :is(img, svg, video, iframe) { visibility: hidden }
+}
+
 /* --- Виноски знизу [^1] --------------------------------------------------- */
 
 .md .footnotes-sep { margin-bottom: 1.2em }
@@ -713,6 +740,9 @@ details[open] > summary.callout-title::after { transform: rotate(45deg) }
     .md { font-size: 10pt }
 
     .md a { color: inherit }
+
+    /* на папері відповіді не відкриєш — друкуємо їх звичайним текстом */
+    .md .spoiler, .md .spoiler.is-open, .md div.spoiler { padding: 0; background: none; color: inherit }
 
     .md pre, .md code { white-space: pre-wrap; overflow-wrap: anywhere }
 

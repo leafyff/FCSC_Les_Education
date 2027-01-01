@@ -928,6 +928,7 @@ footer a:hover {
     --md-link-h:  var(--link-h);
     --md-code:    #f0e8da;
     --md-mark:    rgba(255, 196, 0, .38);
+    --md-spoiler: #3a2d20;
     --md-sans:    var(--sans);
     --md-mono:    var(--mono);
 

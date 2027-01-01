@@ -734,6 +734,7 @@ footer a:hover { color: var(--ice) }
     --md-link-h:  var(--ice);
     --md-code:    var(--ink-3);
     --md-mark:    rgba(255, 208, 0, .3);
+    --md-spoiler: #2f4570;      /* чорна смужка на темному тлі зникала б */
     --md-img:     #fff;         /* чорні лінії схем на темному тлі зникали б */
     --md-sans:    var(--sans);
     --md-head:    var(--display);
