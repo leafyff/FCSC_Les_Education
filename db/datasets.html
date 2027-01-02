@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Датасети — Бази даних та знань</title>
+<meta name="description" content="Навчальні бази даних і бази за варіантами для курсу &quot;Бази даних та знань&quot;.">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../css/db.css">
+</head>
+<body>
+
+<!-- Бічна панель дисциплін — однакова на всіх сторінках сайту.
+     Нова дисципліна: додайте <li> у кожну копію цієї панелі. -->
+<nav class="rail" aria-label="Дисципліни">
+  <a class="rail-brand" href="../index.html">
+    <img class="rail-logo" src="../img/fcsc-logo-db.png" width="200" height="62"
+         alt="Факультет комп’ютерних наук та кібернетики">
+    <span>Портал для допомоги студентам</span></a>
+  <div>
+    <p class="rail-label">Дисципліни</p>
+    <ul class="rail-list">
+      <li><a href="../or/index.html">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3.5 2.5V20.5H21.5"/><path d="M3.5 20.5V11L9 6L17 7.5L20 20.5Z"/><circle cx="9" cy="6" r="1.5"/>
+      </svg>
+      <span>Дослідження операцій</span></a></li>
+      <li><a href="../db/index.html" aria-current="true">
+      <svg class="rail-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/>
+      </svg>
+      <span>Бази даних та знань</span></a></li>
+    </ul>
+  </div>
+  <p class="rail-foot">Факультет комп’ютерних наук та кібернетики, КНУ імені Тараса Шевченка</p>
+</nav>
+
+<div class="page">
+
+<header class="masthead">
+  <div class="schema"></div>
+  <svg class="graph" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+    <path class="edges" d="M60 40L140 90L110 160M140 90L220 50L300 20L330 80L370 160M220 50L260 130L330 80M260 130L370 160M110 160L190 180L260 130"/>
+    <circle cx="60" cy="40" r="2.5"/>
+    <circle cx="140" cy="90" r="3"/>
+    <circle cx="110" cy="160" r="2.5"/>
+    <circle class="hub" cx="220" cy="50" r="4"/>
+    <circle cx="260" cy="130" r="3.5"/>
+    <circle cx="330" cy="80" r="3"/>
+    <circle cx="370" cy="160" r="2.5"/>
+    <circle cx="300" cy="20" r="2.5"/>
+    <circle cx="190" cy="180" r="2.5"/>
+  </svg>
+  <div class="inner">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <g class="db">
+        <ellipse cx="18" cy="10" rx="12" ry="4.5"/>
+        <path d="M6 10v27c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5V10"/>
+        <path d="M6 19c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5"/>
+        <path d="M6 28c0 2.49 5.37 4.5 12 4.5s12-2.01 12-4.5"/>
+      </g>
+      <g class="kg">
+        <path d="M30 15L41 9M30 25L44 24M30 34L40 39M41 9L44 24L40 39"/>
+        <circle cx="41" cy="9" r="2.6"/>
+        <circle cx="44" cy="24" r="2.6"/>
+        <circle cx="40" cy="39" r="2.6"/>
+      </g>
+    </svg>
+    <div>
+      <div class="site-title"><a href="index.html">Бази даних та знань</a><span class="caret" aria-hidden="true"></span></div>
+      <p class="site-sub"><span>Київський національний університет імені Тараса Шевченка</span>
+         <span>Факультет комп’ютерних наук та кібернетики</span></p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Розділи курсу">
+  <div class="inner">
+    <ul>
+      <li><a href="index.html">Про курс</a></li>
+      <li><a href="lectures.html">Лекції</a></li>
+      <li><a href="practice.html">Практичні</a></li>
+      <li><a href="labs.html">Лабораторні</a></li>
+      <li><a href="datasets.html" aria-current="page">Датасети</a></li>
+      <li><a href="literature.html">Література</a></li>
+      <li><a href="other.html">Інше</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <h1>Датасети</h1>
+  <p class="meta">бази даних для занять і лабораторних робіт</p>
+
+  <p>Усі дані вигадані: імена, дати, бали та ціни створено програмою.</p>
+
+  <h2>Навчальна база "Університет"</h2>
+
+  <p>На базі university побудовано приклади й задачі практичних занять. База
+     university_extended має ті самі сім таблиць і всі рядки university, але даних у ній
+     значно більше: на ній зручно тренувати запити SQL.</p>
+
+  <ul class="materials">
+    <li><a class="row" href="materials/datasets/university.sql" download>
+      <span class="m-title">university
+        <span class="m-author">Демонстраційна база: 5 студентів, 3 викладачі, 5 дисциплін, 3 здачі робіт</span></span>
+      <span class="m-ext">sql</span></a></li>
+
+    <li><a class="row" href="materials/datasets/university_extended.sql" download>
+      <span class="m-title">university_extended
+        <span class="m-author">Розширена база: 300 студентів, 20 викладачів, 25 дисциплін, 5089 здач робіт</span></span>
+      <span class="m-ext">sql</span></a></li>
+
+    <li><a class="row" href="materials/practice/extra/university.png" target="_blank" rel="noopener">
+      <span class="m-title">Зображення бази university
+        <span class="m-author">Усі таблиці, дані та правила на одному рисунку</span></span>
+      <span class="m-ext">png</span></a></li>
+
+    <li><a class="row" href="materials/datasets/new_students.csv" download>
+      <span class="m-title">new_students
+        <span class="m-author">Файл із помилками для прикладу імпорту CSV з теми &quot;PostgreSQL і типи даних&quot;</span></span>
+      <span class="m-ext">csv</span></a></li>
+  </ul>
+
+  <h3>Як створити базу</h3>
+
+  <ol>
+    <li>У клієнті (pgAdmin 4 або DBeaver) виконайте команду <code>CREATE DATABASE university;</code></li>
+    <li>Підключіться до бази university.</li>
+    <li>Відкрийте завантажений файл .sql у вікні запитів і виконайте його повністю.</li>
+  </ol>
+
+  <p>Для розширеної бази все так само, лише назва інша: <code>university_extended</code>.
+     Якщо дані випадково змінено, виконайте файл ще раз: він створить таблиці знову.</p>
+
+  <h2>Бази за варіантами</h2>
+
+  <p>Сирі бази для лабораторних робіт №1, №2 та №3. Усі три роботи виконують на одній базі.
+     Якщо ваш номер у списку групи N, то ваш варіант — ((N − 1) mod 30) + 1. Наприклад,
+     для N = 34 це варіант 4. В архіві три файли .csv.</p>
+
+  <ol class="materials">
+    <li><a class="row" href="materials/datasets/variant_01.zip" download>
+      <span class="m-num">01</span>
+      <span class="m-title">Ветеринарні клініки</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_02.zip" download>
+      <span class="m-num">02</span>
+      <span class="m-title">Автосервіси</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_03.zip" download>
+      <span class="m-num">03</span>
+      <span class="m-title">Ресторани світової кухні</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_04.zip" download>
+      <span class="m-num">04</span>
+      <span class="m-title">Спортивні клуби</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_05.zip" download>
+      <span class="m-num">05</span>
+      <span class="m-title">Музичні школи</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_06.zip" download>
+      <span class="m-num">06</span>
+      <span class="m-title">Мовні школи</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_07.zip" download>
+      <span class="m-num">07</span>
+      <span class="m-title">Школи програмування</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_08.zip" download>
+      <span class="m-num">08</span>
+      <span class="m-title">Садові центри</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_09.zip" download>
+      <span class="m-num">09</span>
+      <span class="m-title">Планетарії</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_10.zip" download>
+      <span class="m-num">10</span>
+      <span class="m-title">Клуби настільних ігор</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_11.zip" download>
+      <span class="m-num">11</span>
+      <span class="m-title">Ветеринарні клініки</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_12.zip" download>
+      <span class="m-num">12</span>
+      <span class="m-title">Автосервіси</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_13.zip" download>
+      <span class="m-num">13</span>
+      <span class="m-title">Ресторани світової кухні</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_14.zip" download>
+      <span class="m-num">14</span>
+      <span class="m-title">Спортивні клуби</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_15.zip" download>
+      <span class="m-num">15</span>
+      <span class="m-title">Музичні школи</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_16.zip" download>
+      <span class="m-num">16</span>
+      <span class="m-title">Мовні школи</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_17.zip" download>
+      <span class="m-num">17</span>
+      <span class="m-title">Школи програмування</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_18.zip" download>
+      <span class="m-num">18</span>
+      <span class="m-title">Садові центри</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_19.zip" download>
+      <span class="m-num">19</span>
+      <span class="m-title">Планетарії</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_20.zip" download>
+      <span class="m-num">20</span>
+      <span class="m-title">Клуби настільних ігор</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_21.zip" download>
+      <span class="m-num">21</span>
+      <span class="m-title">Ветеринарні клініки</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_22.zip" download>
+      <span class="m-num">22</span>
+      <span class="m-title">Автосервіси</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_23.zip" download>
+      <span class="m-num">23</span>
+      <span class="m-title">Ресторани світової кухні</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_24.zip" download>
+      <span class="m-num">24</span>
+      <span class="m-title">Спортивні клуби</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_25.zip" download>
+      <span class="m-num">25</span>
+      <span class="m-title">Музичні школи</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_26.zip" download>
+      <span class="m-num">26</span>
+      <span class="m-title">Мовні школи</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_27.zip" download>
+      <span class="m-num">27</span>
+      <span class="m-title">Школи програмування</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_28.zip" download>
+      <span class="m-num">28</span>
+      <span class="m-title">Садові центри</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_29.zip" download>
+      <span class="m-num">29</span>
+      <span class="m-title">Планетарії</span>
+      <span class="m-ext">zip</span></a></li>
+
+    <li><a class="row" href="materials/datasets/variant_30.zip" download>
+      <span class="m-num">30</span>
+      <span class="m-title">Клуби настільних ігор</span>
+      <span class="m-ext">zip</span></a></li>
+  </ol>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© Licensed by <a href="https://linktr.ee/les_fox">Oleksandr Drobiazko</a> <span id="year">2026</span></p>
+    <p class="org">Faculty of Computer Science and Cybernetics<br>
+       Taras Shevchenko National University of Kyiv</p>
+  </div>
+</footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>

@@ -39,6 +39,7 @@ db/                  Бази даних та знань
   lectures.html        лекції
   practice.html        практичні заняття
   labs.html            лабораторні роботи
+  datasets.html        датасети: навчальна база та бази за варіантами
   literature.html      література
   other.html           силабус
   view.html            переглядач .md файлів
@@ -92,7 +93,8 @@ vendor/              сторонні бібліотеки переглядач�
 `practice/`, `labs/`, `literature/`, `other/`. Практичні — за
 темами, а не за заняттями: `topic-01.md`, `topic-02.md` … (назва теми — у
 властивості `title`). Лабораторні — `lab-01.md` … `lab-05.md`, проєкт —
-`project.md` у теці `labs/`, силабус — `syllabus.md` у теці `other/`. Файли `.md`
+`project.md` у теці `labs/`, силабус — `syllabus.md` у теці `other/`. Бази даних — у теці
+`datasets/`: `university.sql`, `university_extended.sql`, `variant_01.zip` … `variant_30.zip`. Файли `.md`
 відкриває переглядач, див. «Перегляд .md файлів».
 Сторінка без жодного файла показує порожню відповідь бази «(0 рядків)»; у
 коментарі на ній є готовий шаблон списку: приберіть блок `class="empty"` і
